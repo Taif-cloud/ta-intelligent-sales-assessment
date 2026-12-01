@@ -1,0 +1,381 @@
+{
+ "meta": {
+  "version": "1.0",
+  "date": "2026-12-01",
+  "project": "TA Intelligent Sales Assessment",
+  "examSize": 25,
+  "totalPoints": 100,
+  "seed": 20261201,
+  "sourceBank": "data/questions.json (126 questions)",
+  "timeMinutes": 35
+ },
+ "distribution": [
+  {
+   "category": "image_analysis",
+   "labelAr": "تحليل منتجات بالصور",
+   "count": 8,
+   "pointsEach": 3,
+   "subtotal": 24,
+   "types": [
+    "image_choice",
+    "hotspot",
+    "single"
+   ],
+   "sections": "كل الأقسام حسب توفر الصور"
+  },
+  {
+   "category": "technical",
+   "labelAr": "تفكير فني",
+   "count": 6,
+   "pointsEach": 4,
+   "subtotal": 24,
+   "types": [
+    "spec_compare",
+    "match",
+    "order",
+    "single",
+    "multi"
+   ],
+   "sections": "كل الأقسام"
+  },
+  {
+   "category": "needs",
+   "labelAr": "اكتشاف احتياجات",
+   "count": 4,
+   "pointsEach": 4,
+   "subtotal": 16,
+   "types": [
+    "single",
+    "multi",
+    "short"
+   ],
+   "sections": "كل الأقسام"
+  },
+  {
+   "category": "errors",
+   "labelAr": "اكتشاف أخطاء",
+   "count": 4,
+   "pointsEach": 4,
+   "subtotal": 16,
+   "types": [
+    "error_spot",
+    "single"
+   ],
+   "sections": "كل الأقسام"
+  },
+  {
+   "category": "simulation",
+   "labelAr": "محاكاة عملاء",
+   "count": 2,
+   "pointsEach": 6,
+   "subtotal": 12,
+   "types": [
+    "scenario_chat"
+   ],
+   "sections": "1، 3، 6، 7، 9"
+  },
+  {
+   "category": "quotation",
+   "labelAr": "عرض سعر",
+   "count": 1,
+   "pointsEach": 8,
+   "subtotal": 8,
+   "types": [
+    "quotation"
+   ],
+   "sections": "3، 7، 9"
+  }
+ ],
+ "sectionCoverage": {
+  "rule": "كل نموذج يغطي الأقسام الأحد عشر كلها.",
+  "guaranteed": "الأقسام 1-9 مغطاة بعدة أسئلة في كل نموذج.",
+  "thinSections": {
+   "10": "سؤال واحد مضمون في كل نموذج (القسم فيه منتجان فقط: NFC-CARD و NFC-STAND).",
+   "11": "سؤال واحد مضمون في كل نموذج (القسم فيه منتج واحد فقط: TA_BP10)."
+  },
+  "sampleExamSections": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ]
+ },
+ "generationRules": {
+  "seed": "seed ثابت (20261201) لنموذج مرجعي قابل لإعادة الإنتاج؛ ولكل مندوب seed مشتق من رقمه + تاريخ النموذج.",
+  "fingerprint": "بصمة sha256 مختصرة (نص السؤال + SKUs)؛ لا يتكرر fingerprint داخل نموذج واحد ولا في نموذجين متتاليين لنفس المندوب.",
+  "noRepeat": "لا يتكرر نفس السؤال (id) في نموذجين متتاليين لنفس المندوب؛ ولا يتكرر نفس المنتج الصحيح (SKU) كإجابة صحيحة في أكثر من سؤالين في النموذج الواحد.",
+  "adaptation": "التكيّف يكون داخل نفس الصعوبة والوزن فقط: سؤال صعب يُستبدل بسؤال صعب من نفس الفئة ونفس النقاط؛ لا يُستبدل سؤال بـ 3 نقاط بآخر بـ 8 نقاط.",
+  "points": "نقاط كل سؤال ثابتة حسب فئته: image_analysis=3، technical=4، needs=4، errors=4، simulation=6، quotation=8. مجموع أي نموذج مولّد = 100 دائمًا.",
+  "validation": "كل نموذج مولّد يجب أن يجتاز data/validate-questions.py قبل اعتماده.",
+  "pricing": "أسئلة عرض السعر تستخدم الأسعار الثمانية الحقيقية فقط أو «سعر تدريبي» موضح صراحة."
+ },
+ "difficultyMix": {
+  "foundation": "30% تقريبًا",
+  "applied": "50% تقريبًا",
+  "analytical": "20% تقريبًا",
+  "note": "النسب تقريبية؛ التوزيع الملزم هو توزيع الفئات والنقاط أعلاه."
+ },
+ "sampleExam": {
+  "seed": 20261201,
+  "totalPoints": 100,
+  "questions": [
+   {
+    "id": "Q-115",
+    "section": 9,
+    "sectionAr": "الكاميرات وأنظمة المراقبة",
+    "type": "error_spot",
+    "category": "errors",
+    "difficulty": "analytical",
+    "points": 4,
+    "minutes": 1
+   },
+   {
+    "id": "Q-091",
+    "section": 6,
+    "sectionAr": "البصمة وأجهزة الدخول والأقفال الذكية",
+    "type": "hotspot",
+    "category": "image_analysis",
+    "difficulty": "foundation",
+    "points": 3,
+    "minutes": 1
+   },
+   {
+    "id": "Q-010",
+    "section": 2,
+    "sectionAr": "الورق والملصقات الحرارية",
+    "type": "single",
+    "category": "needs",
+    "difficulty": "foundation",
+    "points": 4,
+    "minutes": 1
+   },
+   {
+    "id": "Q-118",
+    "section": 1,
+    "sectionAr": "أجهزة الكاشير POS",
+    "type": "scenario_chat",
+    "category": "simulation",
+    "difficulty": "analytical",
+    "points": 6,
+    "minutes": 3
+   },
+   {
+    "id": "Q-089",
+    "section": 4,
+    "sectionAr": "حواجز وبوابات المواقف",
+    "type": "hotspot",
+    "category": "image_analysis",
+    "difficulty": "applied",
+    "points": 3,
+    "minutes": 1
+   },
+   {
+    "id": "Q-107",
+    "section": 2,
+    "sectionAr": "الورق والملصقات الحرارية",
+    "type": "error_spot",
+    "category": "errors",
+    "difficulty": "analytical",
+    "points": 4,
+    "minutes": 1
+   },
+   {
+    "id": "Q-063",
+    "section": 6,
+    "sectionAr": "البصمة وأجهزة الدخول والأقفال الذكية",
+    "type": "short",
+    "category": "technical",
+    "difficulty": "foundation",
+    "points": 4,
+    "minutes": 1
+   },
+   {
+    "id": "Q-067",
+    "section": 1,
+    "sectionAr": "أجهزة الكاشير POS",
+    "type": "image_choice",
+    "category": "image_analysis",
+    "difficulty": "foundation",
+    "points": 3,
+    "minutes": 1
+   },
+   {
+    "id": "Q-002",
+    "section": 1,
+    "sectionAr": "أجهزة الكاشير POS",
+    "type": "single",
+    "category": "technical",
+    "difficulty": "applied",
+    "points": 4,
+    "minutes": 1
+   },
+   {
+    "id": "Q-104",
+    "section": 8,
+    "sectionAr": "الشبكات والسويتشات والكابلات",
+    "type": "order",
+    "category": "technical",
+    "difficulty": "applied",
+    "points": 4,
+    "minutes": 2
+   },
+   {
+    "id": "Q-023",
+    "section": 5,
+    "sectionAr": "البوابات الأمنية وتنظيم مسارات الأفراد",
+    "type": "single",
+    "category": "technical",
+    "difficulty": "applied",
+    "points": 4,
+    "minutes": 1
+   },
+   {
+    "id": "Q-022",
+    "section": 4,
+    "sectionAr": "حواجز وبوابات المواقف",
+    "type": "single",
+    "category": "technical",
+    "difficulty": "analytical",
+    "points": 4,
+    "minutes": 1
+   },
+   {
+    "id": "Q-076",
+    "section": 8,
+    "sectionAr": "الشبكات والسويتشات والكابلات",
+    "type": "image_choice",
+    "category": "image_analysis",
+    "difficulty": "foundation",
+    "points": 3,
+    "minutes": 1
+   },
+   {
+    "id": "Q-074",
+    "section": 6,
+    "sectionAr": "البصمة وأجهزة الدخول والأقفال الذكية",
+    "type": "image_choice",
+    "category": "image_analysis",
+    "difficulty": "foundation",
+    "points": 3,
+    "minutes": 1
+   },
+   {
+    "id": "Q-079",
+    "section": 10,
+    "sectionAr": "بطاقات تقييم جوجل",
+    "type": "image_choice",
+    "category": "image_analysis",
+    "difficulty": "foundation",
+    "points": 3,
+    "minutes": 1
+   },
+   {
+    "id": "Q-113",
+    "section": 7,
+    "sectionAr": "السنترالات والهواتف IP",
+    "type": "error_spot",
+    "category": "errors",
+    "difficulty": "analytical",
+    "points": 4,
+    "minutes": 1
+   },
+   {
+    "id": "Q-004",
+    "section": 1,
+    "sectionAr": "أجهزة الكاشير POS",
+    "type": "single",
+    "category": "errors",
+    "difficulty": "applied",
+    "points": 4,
+    "minutes": 1
+   },
+   {
+    "id": "Q-121",
+    "section": 7,
+    "sectionAr": "السنترالات والهواتف IP",
+    "type": "scenario_chat",
+    "category": "simulation",
+    "difficulty": "analytical",
+    "points": 6,
+    "minutes": 3
+   },
+   {
+    "id": "Q-041",
+    "section": 8,
+    "sectionAr": "الشبكات والسويتشات والكابلات",
+    "type": "single",
+    "category": "needs",
+    "difficulty": "applied",
+    "points": 4,
+    "minutes": 1
+   },
+   {
+    "id": "Q-080",
+    "section": 11,
+    "sectionAr": "تنظيم صفوف العملاء",
+    "type": "image_choice",
+    "category": "image_analysis",
+    "difficulty": "foundation",
+    "points": 3,
+    "minutes": 1
+   },
+   {
+    "id": "Q-126",
+    "section": 9,
+    "sectionAr": "الكاميرات وأنظمة المراقبة",
+    "type": "quotation",
+    "category": "quotation",
+    "difficulty": "applied",
+    "points": 8,
+    "minutes": 3
+   },
+   {
+    "id": "Q-046",
+    "section": 9,
+    "sectionAr": "الكاميرات وأنظمة المراقبة",
+    "type": "single",
+    "category": "needs",
+    "difficulty": "foundation",
+    "points": 4,
+    "minutes": 1
+   },
+   {
+    "id": "Q-035",
+    "section": 7,
+    "sectionAr": "السنترالات والهواتف IP",
+    "type": "single",
+    "category": "needs",
+    "difficulty": "applied",
+    "points": 4,
+    "minutes": 1
+   },
+   {
+    "id": "Q-070",
+    "section": 3,
+    "sectionAr": "برامج أبكس",
+    "type": "image_choice",
+    "category": "image_analysis",
+    "difficulty": "foundation",
+    "points": 3,
+    "minutes": 1
+   },
+   {
+    "id": "Q-085",
+    "section": 7,
+    "sectionAr": "السنترالات والهواتف IP",
+    "type": "spec_compare",
+    "category": "technical",
+    "difficulty": "applied",
+    "points": 4,
+    "minutes": 2
+   }
+  ]
+ }
+}

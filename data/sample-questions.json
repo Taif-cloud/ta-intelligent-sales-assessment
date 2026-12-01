@@ -1,0 +1,2113 @@
+[
+ {
+  "id": "S-IMG-01",
+  "fingerprint": "fp-dcddcd0ae276",
+  "section": 4,
+  "sectionAr": "حواجز مواقف السيارات",
+  "type": "image_choice",
+  "difficulty": "foundation",
+  "category": "image_analysis",
+  "points": 3,
+  "minutes": 1,
+  "prompt": "انظر إلى الصور التالية. أي منتج يعمل بالطاقة الشمسية ولا يحتاج إلى تغيير بطاريات بشكل متكرر؟",
+  "products": [
+   {
+    "sku": "TA-S-BLOCK-45",
+    "name": "TA PARKING lock مصد المواقف الذكي بالطاقة الشمسية TA SOLAR BLOCK S-45",
+    "image": "https://cdn.salla.sa/XeKlKn/4c45a6f8-da58-4ec2-8e71-6973ef28ea0b-500x500-e1h7DDouXFAKS4Xz3Clvktn07SKWrIPLbfOBI60Y.png"
+   },
+   {
+    "sku": "TA-BLOCK-40",
+    "name": "مصد المواقف الذكي TA BLOCK 40",
+    "image": "https://cdn.salla.sa/XeKlKn/284e1ab6-11db-4a84-b1ae-893cfb43278a-500x500-tFyPZ1uMIN38tGWX2k5oY4e9RGi0YC9pbkfiHjyb.jpg"
+   },
+   {
+    "sku": "TA-BLOCK-45",
+    "name": "TA PARKING lock مصد المواقف الذكي TA BLOCK 45",
+    "image": "https://cdn.salla.sa/XeKlKn/d8e76191-9dc9-4a4b-9c97-d714ca269594-500x500-aRpTsCrCuTVnvt1rgiRJeRuF7sGfhgwdov8ItXmD.png"
+   },
+   {
+    "sku": "TA-164",
+    "name": "مطب شوكي للسيارات مانع للاتجاه العكسي TA-164",
+    "image": "https://cdn.salla.sa/XeKlKn/2fc669db-8aaa-4036-a492-ef8df4345b01-500x500-KpcQ8k8l9xk0VeGjw817kwER0bks5rbp9fxS0YqZ.png"
+   }
+  ],
+  "images": [
+   {
+    "sku": "TA-S-BLOCK-45",
+    "url": "https://cdn.salla.sa/XeKlKn/4c45a6f8-da58-4ec2-8e71-6973ef28ea0b-500x500-e1h7DDouXFAKS4Xz3Clvktn07SKWrIPLbfOBI60Y.png",
+    "role": "product"
+   },
+   {
+    "sku": "TA-BLOCK-40",
+    "url": "https://cdn.salla.sa/XeKlKn/284e1ab6-11db-4a84-b1ae-893cfb43278a-500x500-tFyPZ1uMIN38tGWX2k5oY4e9RGi0YC9pbkfiHjyb.jpg",
+    "role": "product"
+   },
+   {
+    "sku": "TA-BLOCK-45",
+    "url": "https://cdn.salla.sa/XeKlKn/d8e76191-9dc9-4a4b-9c97-d714ca269594-500x500-aRpTsCrCuTVnvt1rgiRJeRuF7sGfhgwdov8ItXmD.png",
+    "role": "product"
+   },
+   {
+    "sku": "TA-164",
+    "url": "https://cdn.salla.sa/XeKlKn/2fc669db-8aaa-4036-a492-ef8df4345b01-500x500-KpcQ8k8l9xk0VeGjw817kwER0bks5rbp9fxS0YqZ.png",
+    "role": "product"
+   }
+  ],
+  "options": [
+   {
+    "id": "a",
+    "text": "TA SOLAR BLOCK S-45 — مصد يعمل بالطاقة الشمسية",
+    "correct": true,
+    "why": "المنتج يعمل بالطاقة الشمسية مع بطارية داخلية قابلة للشحن ذاتيًا."
+   },
+   {
+    "id": "b",
+    "text": "TA BLOCK 40 — مصد يعمل بالبطاريات الجافة",
+    "correct": false,
+    "why": "يعمل بالبطاريات الجافة وليس بالطاقة الشمسية."
+   },
+   {
+    "id": "c",
+    "text": "TA BLOCK 45 — مصد يعمل بالريموت والبطاريات",
+    "correct": false,
+    "why": "يعمل بالبطاريات وليس بالطاقة الشمسية."
+   },
+   {
+    "id": "d",
+    "text": "TA-164 — مطب شوكي ميكانيكي",
+    "correct": false,
+    "why": "مطب شوكي ميكانيكي مانع للاتجاه العكسي، لا علاقة له بالطاقة الشمسية."
+   }
+  ],
+  "correctOptionIds": [
+   "a"
+  ],
+  "rubric": "",
+  "explanation": "TA SOLAR BLOCK S-45 هو المنتج الوحيد في الصور الذي يعمل بالطاقة الشمسية مع بطارية داخلية قابلة للشحن ذاتيًا.",
+  "source": "catalog:TA-S-BLOCK-45;TA-BLOCK-40;TA-BLOCK-45;TA-164"
+ },
+ {
+  "id": "S-IMG-02",
+  "fingerprint": "fp-a8c7c1629911",
+  "section": 9,
+  "sectionAr": "كاميرات المراقبة",
+  "type": "image_choice",
+  "difficulty": "foundation",
+  "category": "image_analysis",
+  "points": 3,
+  "minutes": 1,
+  "prompt": "عميل يريد كاميرا داخلية تدور 360 درجة لمتابعة غرفة كاملة من نقطة واحدة. أي منتج في الصور هو الأنسب؟",
+  "products": [
+   {
+    "sku": "IMOU-RANGER2",
+    "name": "كاميرا المراقبة الذكية الداخلية ايمو Imou Ranger 2 360 (IPC-A22EP)",
+    "image": "https://cdn.salla.sa/XeKlKn/a70b6946-a825-4dc1-b24c-a47b33998434-500x500-HuIFf5SWiuaOMSlOMMa3Zq2JKjTFuGjz53kKW8MZ.png"
+   },
+   {
+    "sku": "DS-2CE76K0T-LPFS",
+    "name": "كاميرا مراقبة داخلية هيكفيجن HIKVISION DS-2CE76K0T-LPFS",
+    "image": "https://cdn.salla.sa/XeKlKn/a5b42412-76c9-47d8-9625-a7c99ba67fdf-500x500-hKVdnps7EjnMFmQQoOP26iL24Ft8aRU7ycNanbXS.jpg"
+   },
+   {
+    "sku": "DS-2CE16K0T-LPFS",
+    "name": "كاميرا مراقبة خارجية هيكفيجن HIKVISION DS-2CE16K0T-LPFS",
+    "image": "https://cdn.salla.sa/XeKlKn/078fe3d6-c394-43ee-88b4-28fd6ab42b80-500x500-gaL3XPGbWjt9AonLRPTTJIRCueTLo16VqN0tFRTh.jpg"
+   },
+   {
+    "sku": "DS-2CD1163G2-LIU",
+    "name": "كاميرا مراقبة شبكية داخلية 6 ميجا هيكفيجن HIKVISION DS-2CD1163G2-LIU",
+    "image": "https://cdn.salla.sa/XeKlKn/f25b4eb4-dbbd-403b-8518-44a73196619f-500x500-UICJDpwXx6Uy09firJnmTVaQocSHhC9ZEuEaYzzl.jpg"
+   }
+  ],
+  "images": [
+   {
+    "sku": "IMOU-RANGER2",
+    "url": "https://cdn.salla.sa/XeKlKn/a70b6946-a825-4dc1-b24c-a47b33998434-500x500-HuIFf5SWiuaOMSlOMMa3Zq2JKjTFuGjz53kKW8MZ.png",
+    "role": "product"
+   },
+   {
+    "sku": "DS-2CE76K0T-LPFS",
+    "url": "https://cdn.salla.sa/XeKlKn/a5b42412-76c9-47d8-9625-a7c99ba67fdf-500x500-hKVdnps7EjnMFmQQoOP26iL24Ft8aRU7ycNanbXS.jpg",
+    "role": "product"
+   },
+   {
+    "sku": "DS-2CE16K0T-LPFS",
+    "url": "https://cdn.salla.sa/XeKlKn/078fe3d6-c394-43ee-88b4-28fd6ab42b80-500x500-gaL3XPGbWjt9AonLRPTTJIRCueTLo16VqN0tFRTh.jpg",
+    "role": "product"
+   },
+   {
+    "sku": "DS-2CD1163G2-LIU",
+    "url": "https://cdn.salla.sa/XeKlKn/f25b4eb4-dbbd-403b-8518-44a73196619f-500x500-UICJDpwXx6Uy09firJnmTVaQocSHhC9ZEuEaYzzl.jpg",
+    "role": "product"
+   }
+  ],
+  "options": [
+   {
+    "id": "a",
+    "text": "Imou Ranger 2 360 — كاميرا داخلية دوّارة 360°",
+    "correct": true,
+    "why": "كاميرا داخلية ذكية دوّارة 360 درجة."
+   },
+   {
+    "id": "b",
+    "text": "Hikvision DS-2CE76K0T-LPFS — كاميرا داخلية ثابتة",
+    "correct": false,
+    "why": "كاميرا Turret داخلية ثابتة الاتجاه."
+   },
+   {
+    "id": "c",
+    "text": "Hikvision DS-2CE16K0T-LPFS — كاميرا خارجية Bullet",
+    "correct": false,
+    "why": "كاميرا خارجية ثابتة وليست دوّارة 360°."
+   },
+   {
+    "id": "d",
+    "text": "Hikvision DS-2CD1163G2-LIU — كاميرا شبكية داخلية ثابتة",
+    "correct": false,
+    "why": "كاميرا شبكية ثابتة 6 ميجا، ليست دوّارة."
+   }
+  ],
+  "correctOptionIds": [
+   "a"
+  ],
+  "rubric": "",
+  "explanation": "Imou Ranger 2 هي كاميرا داخلية دوّارة 360 درجة، الأنسب لتغطية غرفة كاملة من نقطة واحدة.",
+  "source": "catalog:IMOU-RANGER2;DS-2CE76K0T-LPFS;DS-2CE16K0T-LPFS;DS-2CD1163G2-LIU"
+ },
+ {
+  "id": "S-IMG-03",
+  "fingerprint": "fp-09cd3f7fdf56",
+  "section": 7,
+  "sectionAr": "سنترالات IP والاتصالات — Yeastar",
+  "type": "image_choice",
+  "difficulty": "applied",
+  "category": "image_analysis",
+  "points": 3,
+  "minutes": 1,
+  "prompt": "أي هاتف في الصور يدعم الاتصال اللاسلكي Wi-Fi ويمكن وضعه على مكتب دون تمديد كابل شبكة؟",
+  "products": [
+   {
+    "sku": "GRP2601W",
+    "name": "هاتف جراند ستريم Grandstream GRP2601W مع Wi-Fi",
+    "image": "https://cdn.salla.sa/XeKlKn/2446c819-b0eb-46e1-b4e5-586151251223-500x500-jtymoZaDFfq80Ix73t3PVHdIWy45Ff9yF0Fd6Bup.jpg"
+   },
+   {
+    "sku": "PHONE-GRP2601P",
+    "name": "جراند ستريم هاتف شبكي أساسي Grandstream GRP2601P",
+    "image": "https://cdn.salla.sa/XeKlKn/e8ddb6dd-6b66-448e-965e-da6aa0f0310f-500x500-YQpCx56huAqrwsAwIbtzZunnNBaDj1tKX3OVSyO5.jpg"
+   },
+   {
+    "sku": "GRP2612G",
+    "name": "هاتف جراند ستريم الملون Grandstream GRP2612G",
+    "image": "https://cdn.salla.sa/XeKlKn/4d6cd6e9-9d77-418d-ab1f-04e80a14c0b8-500x500-S3R5e1sHEQ7NXDRgmRRFDzp3cz12E9pgsn6YVRED.jpg"
+   },
+   {
+    "sku": "PHONE-GRP2602W",
+    "name": "جراند ستريم هاتف شبكي لاسلكي Grandstream GRP2602W",
+    "image": "https://cdn.salla.sa/XeKlKn/8b0c06f4-5da2-4eff-945d-01681acf290b-500x500-F6MjFkJFewg2GJQ3VPWby15EIPa8Rp7x3Z4WtVSM.jpg"
+   }
+  ],
+  "images": [
+   {
+    "sku": "GRP2601W",
+    "url": "https://cdn.salla.sa/XeKlKn/2446c819-b0eb-46e1-b4e5-586151251223-500x500-jtymoZaDFfq80Ix73t3PVHdIWy45Ff9yF0Fd6Bup.jpg",
+    "role": "product"
+   },
+   {
+    "sku": "PHONE-GRP2601P",
+    "url": "https://cdn.salla.sa/XeKlKn/e8ddb6dd-6b66-448e-965e-da6aa0f0310f-500x500-YQpCx56huAqrwsAwIbtzZunnNBaDj1tKX3OVSyO5.jpg",
+    "role": "product"
+   },
+   {
+    "sku": "GRP2612G",
+    "url": "https://cdn.salla.sa/XeKlKn/4d6cd6e9-9d77-418d-ab1f-04e80a14c0b8-500x500-S3R5e1sHEQ7NXDRgmRRFDzp3cz12E9pgsn6YVRED.jpg",
+    "role": "product"
+   },
+   {
+    "sku": "PHONE-GRP2602W",
+    "url": "https://cdn.salla.sa/XeKlKn/8b0c06f4-5da2-4eff-945d-01681acf290b-500x500-F6MjFkJFewg2GJQ3VPWby15EIPa8Rp7x3Z4WtVSM.jpg",
+    "role": "product"
+   }
+  ],
+  "options": [
+   {
+    "id": "a",
+    "text": "Grandstream GRP2601W — هاتف Wi-Fi",
+    "correct": true,
+    "why": "يدعم Wi-Fi 6 ثنائي النطاق."
+   },
+   {
+    "id": "b",
+    "text": "Grandstream GRP2601P — هاتف PoE سلكي",
+    "correct": false,
+    "why": "يعمل عبر كابل إيثرنت PoE سلكي."
+   },
+   {
+    "id": "c",
+    "text": "Grandstream GRP2612G — هاتف ملون PoE سلكي",
+    "correct": false,
+    "why": "هاتف سلكي PoE بشاشة ملونة، بلا Wi-Fi."
+   },
+   {
+    "id": "d",
+    "text": "Grandstream GRP2602W — هاتف Wi-Fi",
+    "correct": true,
+    "why": "يدعم Wi-Fi مزدوج النطاق أيضًا. هذا السؤال يقبل إجابتين صحيحتين؛ اختر أيًا منهما."
+   }
+  ],
+  "correctOptionIds": [
+   "a",
+   "d"
+  ],
+  "rubric": "",
+  "explanation": "GRP2601W وGRP2602W كلاهما يدعمان Wi-Fi. GRP2601P وGRP2612G سلكيان عبر PoE.",
+  "source": "catalog:GRP2601W;PHONE-GRP2601P;GRP2612G;PHONE-GRP2602W"
+ },
+ {
+  "id": "S-IMG-04",
+  "fingerprint": "fp-b55f0e453b1f",
+  "section": 4,
+  "sectionAr": "حواجز مواقف السيارات",
+  "type": "match",
+  "difficulty": "foundation",
+  "category": "image_analysis",
+  "points": 3,
+  "minutes": 1,
+  "prompt": "صِل كل منتج في الصور بوظيفته الصحيحة (اختر من القائمة المنسدلة لكل منتج):",
+  "products": [
+   {
+    "sku": "TA-BLOCK-40",
+    "name": "مصد المواقف الذكي TA BLOCK 40",
+    "image": "https://cdn.salla.sa/XeKlKn/284e1ab6-11db-4a84-b1ae-893cfb43278a-500x500-tFyPZ1uMIN38tGWX2k5oY4e9RGi0YC9pbkfiHjyb.jpg"
+   },
+   {
+    "sku": "TA-164",
+    "name": "مطب شوكي للسيارات مانع للاتجاه العكسي TA-164",
+    "image": "https://cdn.salla.sa/XeKlKn/2fc669db-8aaa-4036-a492-ef8df4345b01-500x500-KpcQ8k8l9xk0VeGjw817kwER0bks5rbp9fxS0YqZ.png"
+   },
+   {
+    "sku": "TA-900",
+    "name": "الحاجز الأمني الهيدروليكي المضاد للاقتحام TA-900",
+    "image": "https://cdn.salla.sa/XeKlKn/8ffcedd0-aa09-4e76-99fa-53120ff3ad11-500x500-GlaWeHkmiR4SkbpLRIcX7roRjI5wP8VOGTc9SpK3.jpg"
+   },
+   {
+    "sku": "TA-800",
+    "name": "بوابة دخول وخروج السيارات السريعة TA-800",
+    "image": "https://cdn.salla.sa/XeKlKn/98c8b47c-0c1e-4781-a86a-076efd833915-500x500-JGYxR6rHg6j3Y1aEO0OfrHU8jdVRh6smsZYZ45As.jpg"
+   }
+  ],
+  "images": [
+   {
+    "sku": "TA-BLOCK-40",
+    "url": "https://cdn.salla.sa/XeKlKn/284e1ab6-11db-4a84-b1ae-893cfb43278a-500x500-tFyPZ1uMIN38tGWX2k5oY4e9RGi0YC9pbkfiHjyb.jpg",
+    "role": "product"
+   },
+   {
+    "sku": "TA-164",
+    "url": "https://cdn.salla.sa/XeKlKn/2fc669db-8aaa-4036-a492-ef8df4345b01-500x500-KpcQ8k8l9xk0VeGjw817kwER0bks5rbp9fxS0YqZ.png",
+    "role": "product"
+   },
+   {
+    "sku": "TA-900",
+    "url": "https://cdn.salla.sa/XeKlKn/8ffcedd0-aa09-4e76-99fa-53120ff3ad11-500x500-GlaWeHkmiR4SkbpLRIcX7roRjI5wP8VOGTc9SpK3.jpg",
+    "role": "product"
+   },
+   {
+    "sku": "TA-800",
+    "url": "https://cdn.salla.sa/XeKlKn/98c8b47c-0c1e-4781-a86a-076efd833915-500x500-JGYxR6rHg6j3Y1aEO0OfrHU8jdVRh6smsZYZ45As.jpg",
+    "role": "product"
+   }
+  ],
+  "options": [
+   {
+    "id": "f1",
+    "text": "حماية موقف خاص من الوقوف غير المصرح به",
+    "correct": true,
+    "why": ""
+   },
+   {
+    "id": "f2",
+    "text": "منع الاتجاه العكسي وإتلاف إطارات المخالفين",
+    "correct": true,
+    "why": ""
+   },
+   {
+    "id": "f3",
+    "text": "صد الاقتحام بالمركبات في المنشآت الحيوية",
+    "correct": true,
+    "why": ""
+   },
+   {
+    "id": "f4",
+    "text": "التحكم في دخول وخروج السيارات بذراع",
+    "correct": true,
+    "why": ""
+   }
+  ],
+  "correctOptionIds": [],
+  "rubric": "",
+  "explanation": "التوصيل الصحيح: مصد المواقف لحماية موقف خاص، والمطب الشوكي لمنع الاتجاه العكسي، والحاجز الهيدروليكي لصد الاقتحام، وبوابة الذراع للتحكم في الدخول والخروج.",
+  "source": "catalog:TA-BLOCK-40;TA-164;TA-900;TA-800",
+  "matchItems": [
+   {
+    "id": "m1",
+    "label": "مصد المواقف الذكي TA BLOCK 40",
+    "correctOptionId": "f1"
+   },
+   {
+    "id": "m2",
+    "label": "مطب شوكي TA-164",
+    "correctOptionId": "f2"
+   },
+   {
+    "id": "m3",
+    "label": "حاجز هيدروليكي TA-900",
+    "correctOptionId": "f3"
+   },
+   {
+    "id": "m4",
+    "label": "بوابة مواقف TA-800",
+    "correctOptionId": "f4"
+   }
+  ]
+ },
+ {
+  "id": "S-IMG-05",
+  "fingerprint": "fp-4c5e937ef817",
+  "section": 6,
+  "sectionAr": "البصمة والأقفال",
+  "type": "image_choice",
+  "difficulty": "applied",
+  "category": "image_analysis",
+  "points": 3,
+  "minutes": 1,
+  "prompt": "شركة تريد جهاز حضور وانصراف يتعرف على الوجه والإصبع معًا. أي منتج في الصور يحقق ذلك؟",
+  "products": [
+   {
+    "sku": "ZKTeco-F22",
+    "name": "ZKT eco جهاز حضور وانصراف زد كي تي ايكو ZKTeco F22 بصمة إصبع وكارت",
+    "image": "https://cdn.salla.sa/XeKlKn/f6854af7-550e-4e8d-9ad2-947e6ebf5aba-500x500-3cd03PCRTYOAA33dqlM4NxZascER76rnw4jsJ3pB.jpg"
+   },
+   {
+    "sku": "TM-F630",
+    "name": "جهاز بصمة حضور وانصراف TIMMY TM-F630 Time Attendance",
+    "image": "https://cdn.salla.sa/XeKlKn/ab247b2a-0834-42cc-9655-0ca3548d0717-500x500-ICNFTSuniw4da31GFsr1h5zY073pysPqez2S7ZaK.jpg"
+   },
+   {
+    "sku": "ZKTeco-MB10",
+    "name": "ZKT eco جهاز بصمة حضور وانصراف ZKTeco MB10 Face Recognition",
+    "image": "https://cdn.salla.sa/XeKlKn/a7e16499-0729-4998-a826-b4378c97ec48-500x500-g1dvhlylszy5G1DwNXG1moL5zL98sCDXJRlHU5iw.jpg"
+   },
+   {
+    "sku": "TA-280",
+    "name": "قفل أبواب مغناطيسي كهربائي (280 كجم / 600 رطل) TA ACCESS TA-280 Magnetic Door Lock",
+    "image": "https://cdn.salla.sa/XeKlKn/7eec096d-2ba4-4b17-b865-56a525a09a39-500x500-8AW5KXUFDmj86u9M91IQLkHWXrmt2OW1twO5dAlh.jpg"
+   }
+  ],
+  "images": [
+   {
+    "sku": "ZKTeco-F22",
+    "url": "https://cdn.salla.sa/XeKlKn/f6854af7-550e-4e8d-9ad2-947e6ebf5aba-500x500-3cd03PCRTYOAA33dqlM4NxZascER76rnw4jsJ3pB.jpg",
+    "role": "product"
+   },
+   {
+    "sku": "TM-F630",
+    "url": "https://cdn.salla.sa/XeKlKn/ab247b2a-0834-42cc-9655-0ca3548d0717-500x500-ICNFTSuniw4da31GFsr1h5zY073pysPqez2S7ZaK.jpg",
+    "role": "product"
+   },
+   {
+    "sku": "ZKTeco-MB10",
+    "url": "https://cdn.salla.sa/XeKlKn/a7e16499-0729-4998-a826-b4378c97ec48-500x500-g1dvhlylszy5G1DwNXG1moL5zL98sCDXJRlHU5iw.jpg",
+    "role": "product"
+   },
+   {
+    "sku": "TA-280",
+    "url": "https://cdn.salla.sa/XeKlKn/7eec096d-2ba4-4b17-b865-56a525a09a39-500x500-8AW5KXUFDmj86u9M91IQLkHWXrmt2OW1twO5dAlh.jpg",
+    "role": "product"
+   }
+  ],
+  "options": [
+   {
+    "id": "a",
+    "text": "ZKTeco F22 — بصمة إصبع وكارت",
+    "correct": false,
+    "why": "بصمة إصبع وكارت، وليس تعرف وجه."
+   },
+   {
+    "id": "b",
+    "text": "TIMMY TM-F630 — جهاز بصمة حضور وانصراف",
+    "correct": false,
+    "why": "جهاز بصمة إصبع أساسي."
+   },
+   {
+    "id": "c",
+    "text": "ZKTeco MB10 — تعرف على الوجه",
+    "correct": true,
+    "why": "جهاز بصمة وجه (Face Recognition) — والتعرف على الوجه هو المطلوب هنا مع البصمة في منظومة الحضور."
+   },
+   {
+    "id": "d",
+    "text": "TA-280 — قفل مغناطيسي للأبواب",
+    "correct": false,
+    "why": "قفل باب مغناطيسي 280 كجم، ليس جهاز حضور وانصراف."
+   }
+  ],
+  "correctOptionIds": [
+   "c"
+  ],
+  "rubric": "",
+  "explanation": "ZKTeco MB10 جهاز تعرف على الوجه للحضور والانصراف، وهو الخيار الصحيح بين الصور لطلب التعرف على الوجه.",
+  "source": "catalog:ZKTeco-F22;TM-F630;ZKTeco-MB10;TA-280"
+ },
+ {
+  "id": "S-IMG-06",
+  "fingerprint": "fp-f3832725f3d5",
+  "section": 1,
+  "sectionAr": "أجهزة الكاشير POS",
+  "type": "image_choice",
+  "difficulty": "foundation",
+  "category": "image_analysis",
+  "points": 3,
+  "minutes": 1,
+  "prompt": "مطعم يريد نظام كاشير متكامل: شاشة لمس + برنامج مبيعات. أي منتج في الصور هو نظام كاشير متكامل مع برنامج؟",
+  "products": [
+   {
+    "sku": "KITI3-POS",
+    "name": "نظام كاشير مطاعم وكافيهات وبقالات TA POS Core i3 مع برنامج المبيعات",
+    "image": "https://cdn.salla.sa/XeKlKn/e2b1d702-c1fa-464e-b438-4e2ec1b4ba8a-500x500-umMCdacaiMIWxfJA9iqzwuGXB7uNrFHBz8mMZQnL.png"
+   },
+   {
+    "sku": "TA-4043",
+    "name": "درج نقود كاشير معدني TA POS TA-4043",
+    "image": "https://cdn.salla.sa/XeKlKn/4069175e-0227-4def-99d0-2e1e702ea144-500x500-JXfAgkU4r0j8vCKt1pBzTaLa01Rtv9rWZCDmAnWm.jpg"
+   },
+   {
+    "sku": "TA-640",
+    "name": "ميزان باركود وطباعة ملصقات إلكتروني TA POS TA-640",
+    "image": "https://cdn.salla.sa/XeKlKn/648e6767-803a-4a31-bc7a-fb4e712c7a00-500x500-0WLjP3vKG4KSZbbJy6GCXv2jscJk4QUQliqCnoBG.png"
+   },
+   {
+    "sku": "TA-1300",
+    "name": "شاشة نقاط بيع تعمل باللمس TA-1300 All in one",
+    "image": "https://cdn.salla.sa/XeKlKn/18189c5d-042e-4119-bbd5-177a9f011b49-500x500-ctVeox20F5k3RjnolOh9COMOX7r3QJSGBBihPpZg.jpg"
+   }
+  ],
+  "images": [
+   {
+    "sku": "KITI3-POS",
+    "url": "https://cdn.salla.sa/XeKlKn/e2b1d702-c1fa-464e-b438-4e2ec1b4ba8a-500x500-umMCdacaiMIWxfJA9iqzwuGXB7uNrFHBz8mMZQnL.png",
+    "role": "product"
+   },
+   {
+    "sku": "TA-4043",
+    "url": "https://cdn.salla.sa/XeKlKn/4069175e-0227-4def-99d0-2e1e702ea144-500x500-JXfAgkU4r0j8vCKt1pBzTaLa01Rtv9rWZCDmAnWm.jpg",
+    "role": "product"
+   },
+   {
+    "sku": "TA-640",
+    "url": "https://cdn.salla.sa/XeKlKn/648e6767-803a-4a31-bc7a-fb4e712c7a00-500x500-0WLjP3vKG4KSZbbJy6GCXv2jscJk4QUQliqCnoBG.png",
+    "role": "product"
+   },
+   {
+    "sku": "TA-1300",
+    "url": "https://cdn.salla.sa/XeKlKn/18189c5d-042e-4119-bbd5-177a9f011b49-500x500-ctVeox20F5k3RjnolOh9COMOX7r3QJSGBBihPpZg.jpg",
+    "role": "product"
+   }
+  ],
+  "options": [
+   {
+    "id": "a",
+    "text": "TA POS Core i3 — نظام كاشير مع برنامج مبيعات",
+    "correct": true,
+    "why": "نظام كاشير متكامل للمطاعم والكافيهات والبقالات مع برنامج المبيعات."
+   },
+   {
+    "id": "b",
+    "text": "TA-4043 — درج نقود معدني",
+    "correct": false,
+    "why": "ملحق فقط: درج نقود، وليس نظام كاشير."
+   },
+   {
+    "id": "c",
+    "text": "TA-640 — ميزان باركود",
+    "correct": false,
+    "why": "ميزان باركود وطباعة ملصقات، وليس نظام كاشير."
+   },
+   {
+    "id": "d",
+    "text": "TA-1300 — شاشة لمس فقط",
+    "correct": false,
+    "why": "شاشة نقاط بيع تعمل باللمس (All in one) دون برنامج مذكور في هذا الخيار."
+   }
+  ],
+  "correctOptionIds": [
+   "a"
+  ],
+  "rubric": "",
+  "explanation": "KITI3-POS نظام كاشير متكامل Core i3 مع برنامج المبيعات، بينما الباقي ملحقات أو شاشة فقط.",
+  "source": "catalog:KITI3-POS;TA-4043;TA-640;TA-1300"
+ },
+ {
+  "id": "S-IMG-07",
+  "fingerprint": "fp-26d39f135d3a",
+  "section": 8,
+  "sectionAr": "الشبكات",
+  "type": "image_choice",
+  "difficulty": "applied",
+  "category": "image_analysis",
+  "points": 3,
+  "minutes": 1,
+  "prompt": "شبكة مكتب فيها 20 كاميرا PoE تحتاج سويتش يغذيها بالطاقة والبيانات عبر كابل واحد. أي منتج في الصور هو سويتش PoE+ بعدد منافذ كافٍ؟",
+  "products": [
+   {
+    "sku": "HUAWEI-S310-24P4X",
+    "name": "سويتش هواوي HUAWEI eKitEngine S310-24P4X 24-Port PoE+ 4 SFP+",
+    "image": "https://cdn.salla.sa/XeKlKn/f3a524da-da22-4816-8e45-4bd1996bf501-500x500-5ImUl3EqO4mS8HvsJHgdXLvrWTUGjFbhzro0dqqw.jpg"
+   },
+   {
+    "sku": "HUAWEI-AR180",
+    "name": "راوتر هواوي HUAWEI eKitEngine AR180 بتقنية Wi-Fi 7 ومنفذ 2.5GE",
+    "image": "https://cdn.salla.sa/XeKlKn/73689036-d01f-4ea3-8e7f-239e9c8673b7-500x500-PbALQW2ceMj7CqfWmPI4j3nhm3DhULXPiy8F8lFS.jpg"
+   },
+   {
+    "sku": "GWN7660",
+    "name": "أكسس بوينت جراند ستريم واي فاي 6 داخلي Grandstream GWN7660",
+    "image": "https://cdn.salla.sa/XeKlKn/20d89c41-23cd-4f6b-836e-fac132f9b1a1-500x500-gCMJD2BCAqaAtFqmfzeUirflEIapexPeCLhghKhV.png"
+   },
+   {
+    "sku": "HUAWEI-S310-48P4X",
+    "name": "سويتش هواوي HUAWEI eKitEngine S310-48P4X 48-Port PoE+ 4 SFP+",
+    "image": "https://cdn.salla.sa/XeKlKn/fe25d67f-1d0e-4ed8-9c26-5b81e0aa68b4-500x500-4wvH6dr2HQpJrEPGyZsNvWQjEIgzpExW6qdYpvOY.png"
+   }
+  ],
+  "images": [
+   {
+    "sku": "HUAWEI-S310-24P4X",
+    "url": "https://cdn.salla.sa/XeKlKn/f3a524da-da22-4816-8e45-4bd1996bf501-500x500-5ImUl3EqO4mS8HvsJHgdXLvrWTUGjFbhzro0dqqw.jpg",
+    "role": "product"
+   },
+   {
+    "sku": "HUAWEI-AR180",
+    "url": "https://cdn.salla.sa/XeKlKn/73689036-d01f-4ea3-8e7f-239e9c8673b7-500x500-PbALQW2ceMj7CqfWmPI4j3nhm3DhULXPiy8F8lFS.jpg",
+    "role": "product"
+   },
+   {
+    "sku": "GWN7660",
+    "url": "https://cdn.salla.sa/XeKlKn/20d89c41-23cd-4f6b-836e-fac132f9b1a1-500x500-gCMJD2BCAqaAtFqmfzeUirflEIapexPeCLhghKhV.png",
+    "role": "product"
+   },
+   {
+    "sku": "HUAWEI-S310-48P4X",
+    "url": "https://cdn.salla.sa/XeKlKn/fe25d67f-1d0e-4ed8-9c26-5b81e0aa68b4-500x500-4wvH6dr2HQpJrEPGyZsNvWQjEIgzpExW6qdYpvOY.png",
+    "role": "product"
+   }
+  ],
+  "options": [
+   {
+    "id": "a",
+    "text": "Huawei S310-24P4X — سويتش 24 منفذ PoE+",
+    "correct": true,
+    "why": "24 منفذ PoE+ تغطي 20 كاميرا مع منافذ احتياطية."
+   },
+   {
+    "id": "b",
+    "text": "Huawei AR180 — راوتر Wi-Fi 7",
+    "correct": false,
+    "why": "راوتر وليس سويتش PoE بعدد منافذ كافٍ."
+   },
+   {
+    "id": "c",
+    "text": "Grandstream GWN7660 — أكسس بوينت Wi-Fi 6",
+    "correct": false,
+    "why": "نقطة وصول لاسلكية، وليست سويتش."
+   },
+   {
+    "id": "d",
+    "text": "Huawei S310-48P4X — سويتش 48 منفذ PoE+",
+    "correct": true,
+    "why": "48 منفذ PoE+ يغطي الطلب أيضًا بفائض كبير. يقبل السؤال الإجابتين؛ الأفضل اقتصاديًا هو 24 منفذًا."
+   }
+  ],
+  "correctOptionIds": [
+   "a",
+   "d"
+  ],
+  "rubric": "",
+  "explanation": "السويتشان PoE+ يغطيان 20 كاميرا؛ S310-24P4X هو الأنسب اقتصاديًا، وS310-48P4X صحيح فنيًا أيضًا.",
+  "source": "catalog:HUAWEI-S310-24P4X;HUAWEI-AR180;GWN7660;HUAWEI-S310-48P4X"
+ },
+ {
+  "id": "S-IMG-08",
+  "fingerprint": "fp-8fdc0c4351b7",
+  "section": 5,
+  "sectionAr": "البوابات الأمنية",
+  "type": "image_choice",
+  "difficulty": "foundation",
+  "category": "image_analysis",
+  "points": 3,
+  "minutes": 1,
+  "prompt": "مدخل مبنى سكني يحتاج بوابة تحكم بمسارات الأفراد بثلاثة أذرع دوّارة. أي منتج في الصور هو ذلك؟",
+  "products": [
+   {
+    "sku": "TA-222",
+    "name": "بوابة التحكم بمسارات الأفراد ثلاثية الأذرع TA TURNSTILE TA-222",
+    "image": "https://cdn.salla.sa/XeKlKn/1446ac43-90cf-4ceb-8f31-9168a1072068-500x500-fWZVb5gpVo63aV9al0NpoG70g7PMfaMPQgMzRLuY.jpg"
+   },
+   {
+    "sku": "TA-280",
+    "name": "قفل أبواب مغناطيسي كهربائي (280 كجم / 600 رطل) TA ACCESS TA-280 Magnetic Door Lock",
+    "image": "https://cdn.salla.sa/XeKlKn/7eec096d-2ba4-4b17-b865-56a525a09a39-500x500-8AW5KXUFDmj86u9M91IQLkHWXrmt2OW1twO5dAlh.jpg"
+   },
+   {
+    "sku": "TA-284",
+    "name": "زر خروج ألمنيوم للأبواب وأنظمة الدخول الذكية TA ACCESS TA-284 Exit Push Button",
+    "image": "https://cdn.salla.sa/XeKlKn/0c315e67-dd0e-4c7a-b337-78b63d09ce17-500x500-QT6JEvrkPspdTYDp9rU39eQE8ADNDLRI20ogQaex.jpg"
+   },
+   {
+    "sku": "TA-800",
+    "name": "TA BARRIER SYSTEM بوابة دخول وخروج السيارات السريعة TA-800",
+    "image": "https://cdn.salla.sa/XeKlKn/98c8b47c-0c1e-4781-a86a-076efd833915-500x500-JGYxR6rHg6j3Y1aEO0OfrHU8jdVRh6smsZYZ45As.jpg"
+   }
+  ],
+  "images": [
+   {
+    "sku": "TA-222",
+    "url": "https://cdn.salla.sa/XeKlKn/1446ac43-90cf-4ceb-8f31-9168a1072068-500x500-fWZVb5gpVo63aV9al0NpoG70g7PMfaMPQgMzRLuY.jpg",
+    "role": "product"
+   },
+   {
+    "sku": "TA-280",
+    "url": "https://cdn.salla.sa/XeKlKn/7eec096d-2ba4-4b17-b865-56a525a09a39-500x500-8AW5KXUFDmj86u9M91IQLkHWXrmt2OW1twO5dAlh.jpg",
+    "role": "product"
+   },
+   {
+    "sku": "TA-284",
+    "url": "https://cdn.salla.sa/XeKlKn/0c315e67-dd0e-4c7a-b337-78b63d09ce17-500x500-QT6JEvrkPspdTYDp9rU39eQE8ADNDLRI20ogQaex.jpg",
+    "role": "product"
+   },
+   {
+    "sku": "TA-800",
+    "url": "https://cdn.salla.sa/XeKlKn/98c8b47c-0c1e-4781-a86a-076efd833915-500x500-JGYxR6rHg6j3Y1aEO0OfrHU8jdVRh6smsZYZ45As.jpg",
+    "role": "product"
+   }
+  ],
+  "options": [
+   {
+    "id": "a",
+    "text": "TA TURNSTILE TA-222 — بوابة ثلاثية الأذرع",
+    "correct": true,
+    "why": "بوابة تحكم بمسارات الأفراد ثلاثية الأذرع."
+   },
+   {
+    "id": "b",
+    "text": "TA-280 — قفل مغناطيسي",
+    "correct": false,
+    "why": "قفل باب مغناطيسي وليس بوابة أفراد."
+   },
+   {
+    "id": "c",
+    "text": "TA-284 — زر خروج ألمنيوم",
+    "correct": false,
+    "why": "زر خروج للأبواب وأنظمة الدخول فقط."
+   },
+   {
+    "id": "d",
+    "text": "TA-800 — بوابة مواقف سيارات",
+    "correct": false,
+    "why": "بوابة دخول وخروج سيارات بذراع، وليست بوابة أفراد."
+   }
+  ],
+  "correctOptionIds": [
+   "a"
+  ],
+  "rubric": "",
+  "explanation": "TA-222 هي بوابة التحكم بمسارات الأفراد ثلاثية الأذرع (Turnstile).",
+  "source": "catalog:TA-222;TA-280;TA-284;TA-800"
+ },
+ {
+  "id": "S-TEC-01",
+  "fingerprint": "fp-83faf0da13aa",
+  "section": 2,
+  "sectionAr": "الورق والملصقات الحرارية",
+  "type": "single",
+  "difficulty": "applied",
+  "category": "technical",
+  "points": 4,
+  "minutes": 1,
+  "prompt": "متجر إكسسوارات يبيع منتجات صغيرة الحجم (عبوات وإكسسوارات بمساحة عرض محدودة) ويريد ملصقات باركود حرارية لتسعير آلاف القطع بأقل تكلفة. أي مقاس ملصقات هو الأنسب له؟",
+  "products": [
+   {
+    "sku": "TA-40*22",
+    "name": "كرتون ورق باركود حراري تي ايه رول TA ROLL Thermal Barcode Labels 40x22mm Carton 50",
+    "image": "https://cdn.salla.sa/XeKlKn/56d625f0-daee-44df-8528-e985b3be1c8a-500x500-urOabcXCNKgBiqSdqvEwryiBUiTwusTH2padl8vo.png"
+   },
+   {
+    "sku": "TA-50*25",
+    "name": "TA ROLL كرتون ملصقات باركود حرارية 50x25 مم (50 رول)",
+    "image": "https://cdn.salla.sa/XeKlKn/91097bef-a4ec-4d8d-811b-cc005f79a403-500x500-hCGWVGL4v4P4YjftWWIH31Tg6xRYcY16YMXUigQ9.png"
+   },
+   {
+    "sku": "TA-100*50",
+    "name": "ورق باركود حراري تي ايه رول TA ROLL Thermal Barcode Labels 50x100mm",
+    "image": "https://cdn.salla.sa/XeKlKn/05d7d069-805e-4b66-833d-f5ce48fe31df-500x500-JjdZGI2njf5VYOGfCm6rnZ7MUVb5CKwPzSD8Dsjo.png"
+   },
+   {
+    "sku": "50*75",
+    "name": "ورق باركود حراري TA ROLL مقاس 50×75 مم (كرتون 24 رول)",
+    "image": "https://cdn.files.salla.network/products/1839171863/b0f6441b-593f-4fa2-9214-07629cbcd748-original.webp"
+   }
+  ],
+  "images": [
+   {
+    "sku": "TA-40*22",
+    "url": "https://cdn.salla.sa/XeKlKn/56d625f0-daee-44df-8528-e985b3be1c8a-500x500-urOabcXCNKgBiqSdqvEwryiBUiTwusTH2padl8vo.png",
+    "role": "front"
+   },
+   {
+    "sku": "TA-50*25",
+    "url": "https://cdn.salla.sa/XeKlKn/91097bef-a4ec-4d8d-811b-cc005f79a403-500x500-hCGWVGL4v4P4YjftWWIH31Tg6xRYcY16YMXUigQ9.png",
+    "role": "front"
+   },
+   {
+    "sku": "TA-100*50",
+    "url": "https://cdn.salla.sa/XeKlKn/05d7d069-805e-4b66-833d-f5ce48fe31df-500x500-JjdZGI2njf5VYOGfCm6rnZ7MUVb5CKwPzSD8Dsjo.png",
+    "role": "front"
+   }
+  ],
+  "options": [
+   {
+    "id": "A",
+    "text": "ملصقات 50×100 مم (TA-100*50) — مساحة طولية واسعة لعرض جداول غذائية وتعليمات استخدام",
+    "correct": false,
+    "why": "مقاس كبير مخصص لعرض بيانات مطوّلة على الطرود؛ يغطي العبوات الصغيرة ويهدر مساحة وتكلفة."
+   },
+   {
+    "id": "B",
+    "text": "ملصقات 40×22 مم (TA-40*22) — مقاس مدمج للعبوات الصغيرة والإكسسوارات، كرتون 50 رول بإجمالي 100,000 ملصق",
+    "correct": true,
+    "why": "الوصف الموثق: مقاس مدمج مثالي للعبوات الصغيرة والإكسسوارات وترميز كميات ضخمة بأقل تكلفة."
+   },
+   {
+    "id": "C",
+    "text": "ورق فواتير حراري 80×70 مم — لطباعة الفواتير بدل الملصقات",
+    "correct": false,
+    "why": "ورق فواتير وليس ملصقات باركود ذاتية اللصق؛ لا يصلح لتسعير المنتجات على العبوات."
+   },
+   {
+    "id": "D",
+    "text": "ملصقات 50×75 مم (50*75) — المقاس الأكثر استخدامًا في السوبر ماركت والصيدليات",
+    "correct": false,
+    "why": "مقاس متوسط للمتاجر الكبيرة؛ أكبر مما تحتاجه العبوات الصغيرة ويستهلك مساحة عرض بلا داعٍ."
+   }
+  ],
+  "correctOptionIds": [
+   "B"
+  ],
+  "rubric": "إجابة واحدة صحيحة: اختيار المقاس المدمج 40×22 المناسب للعبوات الصغيرة والكميات الضخمة.",
+  "explanation": "العميل يبيع منتجات صغيرة بكميات كبيرة؛ الملصق المدمج 40×22 مم صُمم خصيصًا لذلك (100,000 ملصق في الكرتون). المقاسات الأكبر تهدر مساحة وتكلفة، وورق الفواتير ليس ملصقات أصلًا.",
+  "source": "catalog:TA-40*22;TA-50*25;TA-100*50;50*75",
+  "scenario": {
+   "clientType": "صاحب متجر إكسسوارات",
+   "business": "متجر إكسسوارات وتجزئة",
+   "branches": 1,
+   "employees": 4,
+   "problem": "منتجات صغيرة تحتاج ملصقات باركود لا تغطي العبوة وتكفي لتسعير آلاف القطع",
+   "constraints": "ملصقات حرارية مباشرة بدون حبر"
+  },
+  "validated": true
+ },
+ {
+  "id": "S-TEC-02",
+  "fingerprint": "fp-dc40fd2b22eb",
+  "section": 4,
+  "sectionAr": "حواجز مواقف السيارات",
+  "type": "single",
+  "difficulty": "applied",
+  "category": "technical",
+  "points": 4,
+  "minutes": 1,
+  "prompt": "موقف سيارات في قبو (بدروم) سقفه منخفض. أي بوابة مواقف هي الحل الهندسي الصحيح؟",
+  "products": [
+   {
+    "sku": "TA-212F",
+    "name": "TA BARRIER SYSTEM بوابة مواقف السيارات ذراع قابل للطي TA-212F",
+    "image": "https://cdn.salla.sa/XeKlKn/0ee4a796-6674-47ce-b85c-d047713faebb-500x500-PC9a0qLxMJ8Scpe8A0HP4ifb5vop3n2fSFCuvuKf.jpg"
+   },
+   {
+    "sku": "TA-800",
+    "name": "TA BARRIER SYSTEM بوابة دخول وخروج السيارات السريعة TA-800",
+    "image": "https://cdn.salla.sa/XeKlKn/98c8b47c-0c1e-4781-a86a-076efd833915-500x500-JGYxR6rHg6j3Y1aEO0OfrHU8jdVRh6smsZYZ45As.jpg"
+   },
+   {
+    "sku": "G6000",
+    "name": "بوابة مواقف السيارات الإيطالية CAME G6000",
+    "image": "https://cdn.salla.sa/XeKlKn/85b1aa4b-4b49-4b82-ae37-7dc3e622b3f3-500x500-o5gVvNBgrme2FQ3RNGKfcCQqAwXiY9YkeU7DnsqV.jpg"
+   }
+  ],
+  "images": [
+   {
+    "sku": "TA-212F",
+    "url": "https://cdn.salla.sa/XeKlKn/0ee4a796-6674-47ce-b85c-d047713faebb-500x500-PC9a0qLxMJ8Scpe8A0HP4ifb5vop3n2fSFCuvuKf.jpg",
+    "role": "product"
+   },
+   {
+    "sku": "TA-800",
+    "url": "https://cdn.salla.sa/XeKlKn/98c8b47c-0c1e-4781-a86a-076efd833915-500x500-JGYxR6rHg6j3Y1aEO0OfrHU8jdVRh6smsZYZ45As.jpg",
+    "role": "product"
+   },
+   {
+    "sku": "G6000",
+    "url": "https://cdn.salla.sa/XeKlKn/85b1aa4b-4b49-4b82-ae37-7dc3e622b3f3-500x500-o5gVvNBgrme2FQ3RNGKfcCQqAwXiY9YkeU7DnsqV.jpg",
+    "role": "product"
+   }
+  ],
+  "options": [
+   {
+    "id": "a",
+    "text": "TA-212F — ذراع قابل للطي 90°",
+    "correct": true,
+    "why": "الذراع القابل للطي صُمم للأسقف المنخفضة والأقبية."
+   },
+   {
+    "id": "b",
+    "text": "TA-800 — بوابة سريعة بذراع مستقيم",
+    "correct": false,
+    "why": "ذراع مستقيم يصطدم بالسقف المنخفض."
+   },
+   {
+    "id": "c",
+    "text": "CAME G6000 — بوابة 6 أمتار",
+    "correct": false,
+    "why": "للممرات الواسعة المفتوحة، وليست للأقبية منخفضة السقف."
+   },
+   {
+    "id": "d",
+    "text": "مصد TA BLOCK 40",
+    "correct": false,
+    "why": "مصد موقف فردي وليس بوابة مدخل."
+   }
+  ],
+  "correctOptionIds": [
+   "a"
+  ],
+  "rubric": "",
+  "explanation": "TA-212F ذراعها ينثني 90° عند الرفع لتفادي الاصطدام بأسقف الأقبية.",
+  "source": "catalog:TA-212F;TA-800;G6000"
+ },
+ {
+  "id": "S-TEC-03",
+  "fingerprint": "fp-9b715fa51704",
+  "section": 9,
+  "sectionAr": "كاميرات المراقبة",
+  "type": "single",
+  "difficulty": "analytical",
+  "category": "technical",
+  "points": 4,
+  "minutes": 1,
+  "prompt": "عميل لديه 8 كاميرات شبكية IP ويريد جهاز تسجيل. أي جهاز تختار ولماذا؟",
+  "products": [
+   {
+    "sku": "DS-7608NXI-K1/8P(B)",
+    "name": "جهاز تسجيل كاميرات HIKVISION DS-7608NXI-K1/8P(B)",
+    "image": "https://cdn.salla.sa/XeKlKn/6441a5b6-03c8-412c-9493-c20654083a7d-500x500-BcppYg8b6HduUJAwsLtM3xc92xaD5YdAh1beYA4f.png"
+   },
+   {
+    "sku": "DS-7604NXI-K1/4P(B)",
+    "name": "جهاز تسجيل شبكي Hikvision DS-7604NXI-K1/4P(B) بدقة 4K مع 4 قنوات PoE وتقنية AcuSense",
+    "image": "https://cdn.salla.sa/XeKlKn/b3d66dec-a705-4137-b5b4-a4f52dc8dc2b-500x500-1JHjoBLkS5x2U3wYYYnOtkpYa7HwoFKXjA91IrpG.png"
+   }
+  ],
+  "images": [
+   {
+    "sku": "DS-7608NXI-K1/8P(B)",
+    "url": "https://cdn.salla.sa/XeKlKn/6441a5b6-03c8-412c-9493-c20654083a7d-500x500-BcppYg8b6HduUJAwsLtM3xc92xaD5YdAh1beYA4f.png",
+    "role": "product"
+   },
+   {
+    "sku": "DS-7604NXI-K1/4P(B)",
+    "url": "https://cdn.salla.sa/XeKlKn/b3d66dec-a705-4137-b5b4-a4f52dc8dc2b-500x500-1JHjoBLkS5x2U3wYYYnOtkpYa7HwoFKXjA91IrpG.png",
+    "role": "product"
+   }
+  ],
+  "options": [
+   {
+    "id": "a",
+    "text": "DS-7608NXI-K1/8P — ثماني قنوات PoE",
+    "correct": true,
+    "why": "8 قنوات PoE تطابق عدد الكاميرات الثماني."
+   },
+   {
+    "id": "b",
+    "text": "DS-7604NXI-K1/4P — أربع قنوات PoE",
+    "correct": false,
+    "why": "4 قنوات فقط؛ لا تكفي 8 كاميرات."
+   },
+   {
+    "id": "c",
+    "text": "جهاز DVR تناظري",
+    "correct": false,
+    "why": "الكاميرات شبكية IP وتحتاج NVR."
+   },
+   {
+    "id": "d",
+    "text": "لا حاجة لجهاز تسجيل",
+    "correct": false,
+    "why": "التسجيل يتطلب NVR مناسبًا."
+   }
+  ],
+  "correctOptionIds": [
+   "a"
+  ],
+  "rubric": "",
+  "explanation": "عدد قنوات NVR يجب أن يساوي عدد الكاميرات على الأقل: 8 كاميرات = NVR ثماني القنوات مع PoE.",
+  "source": "catalog:DS-7608NXI-K1/8P(B);DS-7604NXI-K1/4P(B)"
+ },
+ {
+  "id": "S-TEC-04",
+  "fingerprint": "fp-bda26ca4a7e9",
+  "section": 9,
+  "sectionAr": "كاميرات المراقبة",
+  "type": "multi",
+  "difficulty": "applied",
+  "category": "technical",
+  "points": 4,
+  "minutes": 1,
+  "prompt": "اختر كل الفروق الصحيحة بين كاميرا Hikvision الداخلية DS-2CE76K0T-LPFS والخارجية DS-2CE16K0T-LPFS:",
+  "products": [
+   {
+    "sku": "DS-2CE76K0T-LPFS",
+    "name": "كاميرا مراقبة داخلية هيكفيجن HIKVISION DS-2CE76K0T-LPFS",
+    "image": "https://cdn.salla.sa/XeKlKn/a5b42412-76c9-47d8-9625-a7c99ba67fdf-500x500-hKVdnps7EjnMFmQQoOP26iL24Ft8aRU7ycNanbXS.jpg"
+   },
+   {
+    "sku": "DS-2CE16K0T-LPFS",
+    "name": "كاميرا مراقبة خارجية هيكفيجن HIKVISION DS-2CE16K0T-LPFS",
+    "image": "https://cdn.salla.sa/XeKlKn/078fe3d6-c394-43ee-88b4-28fd6ab42b80-500x500-gaL3XPGbWjt9AonLRPTTJIRCueTLo16VqN0tFRTh.jpg"
+   }
+  ],
+  "images": [
+   {
+    "sku": "DS-2CE76K0T-LPFS",
+    "url": "https://cdn.salla.sa/XeKlKn/a5b42412-76c9-47d8-9625-a7c99ba67fdf-500x500-hKVdnps7EjnMFmQQoOP26iL24Ft8aRU7ycNanbXS.jpg",
+    "role": "product"
+   },
+   {
+    "sku": "DS-2CE16K0T-LPFS",
+    "url": "https://cdn.salla.sa/XeKlKn/078fe3d6-c394-43ee-88b4-28fd6ab42b80-500x500-gaL3XPGbWjt9AonLRPTTJIRCueTLo16VqN0tFRTh.jpg",
+    "role": "product"
+   }
+  ],
+  "options": [
+   {
+    "id": "a",
+    "text": "الأولى داخلية Turret والثانية خارجية Bullet",
+    "correct": true,
+    "why": "صحيح حسب اسم المنتج وتصميمه."
+   },
+   {
+    "id": "b",
+    "text": "الخارجية مصممة لتحمل العوامل الجوية",
+    "correct": true,
+    "why": "كاميرات Bullet الخارجية مقاومة للعوامل الجوية."
+   },
+   {
+    "id": "c",
+    "text": "الداخلية تُركَّب على واجهة المبنى الخارجية",
+    "correct": false,
+    "why": "الداخلية للتركيب الداخلي."
+   },
+   {
+    "id": "d",
+    "text": "كلاهما من سلسلة هيكفيجن نفسها",
+    "correct": true,
+    "why": "كلاهما Hikvision من السلسلة نفسها."
+   }
+  ],
+  "correctOptionIds": [
+   "a",
+   "b",
+   "d"
+  ],
+  "rubric": "",
+  "explanation": "الداخلية Turret للتركيب الداخلي، والخارجية Bullet للواجهات والعوامل الجوية؛ وكلاهما Hikvision.",
+  "source": "catalog:DS-2CE76K0T-LPFS;DS-2CE16K0T-LPFS"
+ },
+ {
+  "id": "S-TEC-05",
+  "fingerprint": "fp-152f25fb93cd",
+  "section": 7,
+  "sectionAr": "سنترالات IP والاتصالات — Yeastar",
+  "type": "spec_compare",
+  "difficulty": "analytical",
+  "category": "technical",
+  "points": 4,
+  "minutes": 1,
+  "prompt": "قارن بين هاتفي Grandstream GRP2601P وGRP2601W في الجدول، ثم اختر التوصية الصحيحة لمكتب بلا نقاط شبكة جدارية:",
+  "products": [
+   {
+    "sku": "PHONE-GRP2601P",
+    "name": "جراند ستريم هاتف شبكي أساسي Grandstream GRP2601P",
+    "image": "https://cdn.salla.sa/XeKlKn/e8ddb6dd-6b66-448e-965e-da6aa0f0310f-500x500-YQpCx56huAqrwsAwIbtzZunnNBaDj1tKX3OVSyO5.jpg"
+   },
+   {
+    "sku": "GRP2601W",
+    "name": "هاتف جراند ستريم Grandstream GRP2601W مع Wi-Fi",
+    "image": "https://cdn.salla.sa/XeKlKn/2446c819-b0eb-46e1-b4e5-586151251223-500x500-jtymoZaDFfq80Ix73t3PVHdIWy45Ff9yF0Fd6Bup.jpg"
+   }
+  ],
+  "images": [
+   {
+    "sku": "PHONE-GRP2601P",
+    "url": "https://cdn.salla.sa/XeKlKn/e8ddb6dd-6b66-448e-965e-da6aa0f0310f-500x500-YQpCx56huAqrwsAwIbtzZunnNBaDj1tKX3OVSyO5.jpg",
+    "role": "product"
+   },
+   {
+    "sku": "GRP2601W",
+    "url": "https://cdn.salla.sa/XeKlKn/2446c819-b0eb-46e1-b4e5-586151251223-500x500-jtymoZaDFfq80Ix73t3PVHdIWy45Ff9yF0Fd6Bup.jpg",
+    "role": "product"
+   }
+  ],
+  "options": [
+   {
+    "id": "a",
+    "text": "GRP2601W — يعمل عبر Wi-Fi دون كابل شبكة",
+    "correct": true,
+    "why": "الجدول يوضح أن W لاسلكي Wi-Fi."
+   },
+   {
+    "id": "b",
+    "text": "GRP2601P — يعمل دون كابل",
+    "correct": false,
+    "why": "P سلكي ويحتاج كابل إيثرنت."
+   },
+   {
+    "id": "c",
+    "text": "كلاهما يحتاج كابل شبكة",
+    "correct": false,
+    "why": "W لا يحتاج كابل شبكة."
+   },
+   {
+    "id": "d",
+    "text": "لا فرق بينهما",
+    "correct": false,
+    "why": "الفرق في وسيلة الاتصال جوهري."
+   }
+  ],
+  "correctOptionIds": [
+   "a"
+  ],
+  "rubric": "",
+  "explanation": "في مكتب بلا نقاط شبكة، الهاتف اللاسلكي GRP2601W هو الخيار الصحيح.",
+  "source": "catalog:PHONE-GRP2601P;GRP2601W",
+  "specTable": {
+   "headers": [
+    "المواصفة",
+    "GRP2601P",
+    "GRP2601W"
+   ],
+   "rows": [
+    [
+     "الاتصال",
+     "سلكي عبر إيثرنت PoE",
+     "لاسلكي Wi-Fi 6"
+    ],
+    [
+     "حسابات SIP",
+     "حسابان",
+     "حسابان"
+    ],
+    [
+     "الطاقة",
+     "PoE عبر الكابل",
+     "محول طاقة"
+    ],
+    [
+     "الأنسب",
+     "مكاتب بنقاط شبكة جاهزة",
+     "مكاتب بلا تمديدات شبكية"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "S-TEC-06",
+  "fingerprint": "fp-8f77893c94e1",
+  "section": 4,
+  "sectionAr": "حواجز مواقف السيارات",
+  "type": "single",
+  "difficulty": "applied",
+  "category": "technical",
+  "points": 4,
+  "minutes": 1,
+  "prompt": "عميل يشتكي أن سيارات الغرباء تقف في موقفه الخاص ليلًا. ما الحل الأنسب من منتجاتنا؟",
+  "products": [
+   {
+    "sku": "TA-BLOCK-40",
+    "name": "مصد المواقف الذكي TA BLOCK 40",
+    "image": "https://cdn.salla.sa/XeKlKn/284e1ab6-11db-4a84-b1ae-893cfb43278a-500x500-tFyPZ1uMIN38tGWX2k5oY4e9RGi0YC9pbkfiHjyb.jpg"
+   },
+   {
+    "sku": "TA-164",
+    "name": "مطب شوكي للسيارات مانع للاتجاه العكسي TA-164",
+    "image": "https://cdn.salla.sa/XeKlKn/2fc669db-8aaa-4036-a492-ef8df4345b01-500x500-KpcQ8k8l9xk0VeGjw817kwER0bks5rbp9fxS0YqZ.png"
+   }
+  ],
+  "images": [
+   {
+    "sku": "TA-BLOCK-40",
+    "url": "https://cdn.salla.sa/XeKlKn/284e1ab6-11db-4a84-b1ae-893cfb43278a-500x500-tFyPZ1uMIN38tGWX2k5oY4e9RGi0YC9pbkfiHjyb.jpg",
+    "role": "product"
+   },
+   {
+    "sku": "TA-164",
+    "url": "https://cdn.salla.sa/XeKlKn/2fc669db-8aaa-4036-a492-ef8df4345b01-500x500-KpcQ8k8l9xk0VeGjw817kwER0bks5rbp9fxS0YqZ.png",
+    "role": "product"
+   }
+  ],
+  "options": [
+   {
+    "id": "a",
+    "text": "مصد مواقف ذكي TA BLOCK 40 بالريموت والإنذار",
+    "correct": true,
+    "why": "مصمم لحماية المواقف الخاصة من التعدي."
+   },
+   {
+    "id": "b",
+    "text": "مطب شوكي TA-164",
+    "correct": false,
+    "why": "لمنع الاتجاه العكسي في المنشآت، وليس لحجز موقف خاص."
+   },
+   {
+    "id": "c",
+    "text": "بوابة CAME G6000",
+    "correct": false,
+    "why": "بوابة مدخل واسع وليست حلًا لموقف فردي."
+   },
+   {
+    "id": "d",
+    "text": "كاميرا مراقبة فقط",
+    "correct": false,
+    "why": "الكاميرا ترصد ولا تمنع الوقوف."
+   }
+  ],
+  "correctOptionIds": [
+   "a"
+  ],
+  "rubric": "",
+  "explanation": "مصد المواقف الذكي هو الحل المخصص لحماية موقف خاص من الوقوف غير المصرح به.",
+  "source": "catalog:TA-BLOCK-40;TA-164"
+ },
+ {
+  "id": "S-NED-01",
+  "fingerprint": "fp-ac1b4ea9fa09",
+  "section": 10,
+  "sectionAr": "بطاقات جوجل",
+  "type": "single",
+  "difficulty": "applied",
+  "category": "needs",
+  "points": 4,
+  "minutes": 1,
+  "prompt": "صاحب مقهى يريد جمع تقييمات عملائه على خرائط جوجل. يشترط أداة ثابتة على مكتب الكاشير يراها كل عميل عند الدفع، وتعمل أيضًا مع الهواتف التي لا تدعم NFC. أي منتج هو الأنسب؟",
+  "products": [
+   {
+    "sku": "NFC-STAND",
+    "name": "TA CARD ستاند تقييم جوجل ماب المكتبي الذكي NFC-STAND",
+    "image": "https://cdn.salla.sa/XeKlKn/719c118b-d644-4863-928e-2b37892ae576-500x500-557guqZGnz1or9HuOR4LzSfddqQgVZWXi6sW1nrH.jpg"
+   },
+   {
+    "sku": "NFC-CARD",
+    "name": "TA CARD بطاقة تقييم جوجل ماب الذكية NFC-CARD",
+    "image": "https://cdn.salla.sa/XeKlKn/2159e0bc-e3b5-4275-8fa2-631aabbbafd2-500x500-jBi4KNfCFAETssbqwwAVfbC4CRUTyCcIyw4sQItJ.jpg"
+   },
+   {
+    "sku": "Proximity-25cards",
+    "name": "TA CARD بطاقات دخول ذكية بروكسيميتي 125 كيلو هرتز Proximity Cards 125KHz (رزمة 25 بطاقة)",
+    "image": "https://cdn.salla.sa/XeKlKn/cc8231d8-b41d-45d0-bd47-2d32ea0494aa-500x500-UTAVV1Tkh4x7Sm60bwo37d3LsIthmKTiTQoxh0RI.jpg"
+   },
+   {
+    "sku": "Mifare-F08",
+    "name": "TA CARD بطاقات دخول ذكية مايفير 13.56 ميجاهرتز Mifare M1 F08 NFC Cards (صندوق 200 بطاقة)",
+    "image": "https://cdn.salla.sa/XeKlKn/f5fc8542-3600-4568-a384-7e065d5d44db-500x500-dCwOtyUP8NsJDp0aeKMhgDlzscihureyNtsH2yiW.jpg"
+   }
+  ],
+  "images": [
+   {
+    "sku": "NFC-STAND",
+    "url": "https://cdn.salla.sa/XeKlKn/719c118b-d644-4863-928e-2b37892ae576-500x500-557guqZGnz1or9HuOR4LzSfddqQgVZWXi6sW1nrH.jpg",
+    "role": "front"
+   },
+   {
+    "sku": "NFC-CARD",
+    "url": "https://cdn.salla.sa/XeKlKn/2159e0bc-e3b5-4275-8fa2-631aabbbafd2-500x500-jBi4KNfCFAETssbqwwAVfbC4CRUTyCcIyw4sQItJ.jpg",
+    "role": "front"
+   }
+  ],
+  "options": [
+   {
+    "id": "A",
+    "text": "ستاند تقييم جوجل ماب المكتبي الذكي NFC-STAND — يوضع على مكتب الكاشير ويعمل بـ NFC ورمز QR",
+    "correct": true,
+    "why": "الوصف الموثق: ستاند مكتبي لمكاتب الكاشير والاستقبال، NFC + رمز QR لدعم الهواتف التي لا تدعم NFC."
+   },
+   {
+    "id": "B",
+    "text": "بطاقة تقييم جوجل ماب الذكية NFC-CARD — بطاقة بحجم البطاقة الائتمانية للحمل في المحفظة",
+    "correct": false,
+    "why": "بطاقة محمولة تُسلَّم للعميل وليست ستاندًا ثابتًا على المكتب، ولا تحمل رمز QR للهواتف بدون NFC."
+   },
+   {
+    "id": "C",
+    "text": "بطاقات دخول بروكسيميتي Proximity 125KHz — رزمة 25 بطاقة",
+    "correct": false,
+    "why": "بطاقات دخول وتحكم بالوصول، لا علاقة لها بجمع تقييمات خرائط جوجل."
+   },
+   {
+    "id": "D",
+    "text": "بطاقات دخول مايفير Mifare 13.56MHz — صندوق 200 بطاقة",
+    "correct": false,
+    "why": "بطاقات دخول ذكية للتحكم بالوصول، وليست أداة لجمع التقييمات."
+   }
+  ],
+  "correctOptionIds": [
+   "A"
+  ],
+  "rubric": "إجابة واحدة صحيحة: اختيار الستاند المكتبي الذي يجمع بين الثبات على الكاشير ودعم QR للهواتف بدون NFC.",
+  "explanation": "الشرطان معًا (ثابت على الكاشير + يعمل بدون NFC) لا يحققهما إلا NFC-STAND: تصميم مكتبي + NFC وQR. البطاقة NFC-CARD محمولة وبلا QR، وبطاقتا الدخول منتجان مختلفان تمامًا.",
+  "source": "catalog:NFC-STAND;NFC-CARD;Proximity-25cards;Mifare-F08",
+  "scenario": {
+   "clientType": "صاحب مقهى",
+   "business": "مقهى",
+   "branches": 1,
+   "employees": 6,
+   "problem": "قلة تقييمات العملاء على خرائط جوجل رغم رضاهم عن الخدمة",
+   "constraints": "أداة ثابتة على مكتب الكاشير + تعمل مع الهواتف بدون NFC"
+  },
+  "validated": true
+ },
+ {
+  "id": "S-NED-02",
+  "fingerprint": "fp-b05074c1d525",
+  "section": 9,
+  "sectionAr": "كاميرات المراقبة",
+  "type": "single",
+  "difficulty": "applied",
+  "category": "needs",
+  "points": 4,
+  "minutes": 1,
+  "prompt": "فيلا تريد 4 كاميرات 8 ميجا 4K مع جهاز تسجيل. ما الباقة الصحيحة؟",
+  "products": [
+   {
+    "sku": "HIK-8MP-4CAM-KIT",
+    "name": "باقة 4 كاميرات مراقبة هيكفيجن 8 ميجا 4K + جهاز تسجيل 4 قنوات DVR",
+    "image": "https://cdn.salla.sa/XeKlKn/2d7b1e11-52ff-41ef-a84a-f12e84c49c50-500x500-8oJVLIl8XoLgcFPS09uFSYKVyT5uRPFh6zufCMln.jpg"
+   },
+   {
+    "sku": "HIK-8MP-6CAM-KIT",
+    "name": "باقة 6 كاميرات مراقبة هيكفيجن 8 ميجا 4K + جهاز تسجيل 8 قنوات DVR",
+    "image": "https://cdn.salla.sa/XeKlKn/5afbf2f8-9d07-41c3-aa15-38d1b15dca3f-500x500-ALVyYaf9qKgRVI8ZK6sufkbeLOCjXVRdMEtXLm2x.jpg"
+   },
+   {
+    "sku": "HIK-8MP-8CAM-KIT",
+    "name": "باقة 8 كاميرات مراقبة هيكفيجن 8 ميجا 4K + جهاز تسجيل 8 قنوات DVR",
+    "image": "https://cdn.salla.sa/XeKlKn/45aea030-dc40-4ec3-a663-69e2be3c2e97-500x500-W5Pfc5vM6KGsw8CMTTz2c8V3Mh1F1PdLS3BAlGGB.jpg"
+   }
+  ],
+  "images": [
+   {
+    "sku": "HIK-8MP-4CAM-KIT",
+    "url": "https://cdn.salla.sa/XeKlKn/2d7b1e11-52ff-41ef-a84a-f12e84c49c50-500x500-8oJVLIl8XoLgcFPS09uFSYKVyT5uRPFh6zufCMln.jpg",
+    "role": "product"
+   },
+   {
+    "sku": "HIK-8MP-6CAM-KIT",
+    "url": "https://cdn.salla.sa/XeKlKn/5afbf2f8-9d07-41c3-aa15-38d1b15dca3f-500x500-ALVyYaf9qKgRVI8ZK6sufkbeLOCjXVRdMEtXLm2x.jpg",
+    "role": "product"
+   },
+   {
+    "sku": "HIK-8MP-8CAM-KIT",
+    "url": "https://cdn.salla.sa/XeKlKn/45aea030-dc40-4ec3-a663-69e2be3c2e97-500x500-W5Pfc5vM6KGsw8CMTTz2c8V3Mh1F1PdLS3BAlGGB.jpg",
+    "role": "product"
+   }
+  ],
+  "options": [
+   {
+    "id": "a",
+    "text": "باقة 4 كاميرات 8 ميجا + DVR أربع قنوات",
+    "correct": true,
+    "why": "تطابق العدد والدقة وجهاز التسجيل."
+   },
+   {
+    "id": "b",
+    "text": "باقة 6 كاميرات 8 ميجا",
+    "correct": false,
+    "why": "كاميرتان زائدتان بلا حاجة."
+   },
+   {
+    "id": "c",
+    "text": "باقة 8 كاميرات 8 ميجا",
+    "correct": false,
+    "why": "ضعف العدد المطلوب."
+   },
+   {
+    "id": "d",
+    "text": "كاميرات منفردة بلا جهاز تسجيل",
+    "correct": false,
+    "why": "العميل طلب جهاز تسجيل مع الباقة."
+   }
+  ],
+  "correctOptionIds": [
+   "a"
+  ],
+  "rubric": "",
+  "explanation": "الباقة المطابقة تمامًا: 4 كاميرات 8 ميجا + جهاز تسجيل 4 قنوات.",
+  "source": "catalog:HIK-8MP-4CAM-KIT;HIK-8MP-6CAM-KIT;HIK-8MP-8CAM-KIT",
+  "scenario": {
+   "clientType": "مالك فيلا",
+   "business": "سكني",
+   "branches": 1,
+   "employees": 0,
+   "problem": "مراقبة فيلا بـ 4 كاميرات 8 ميجا",
+   "constraints": "جهاز تسجيل 4 قنوات يكفي"
+  }
+ },
+ {
+  "id": "S-NED-03",
+  "fingerprint": "fp-725f9025f00d",
+  "section": 1,
+  "sectionAr": "أجهزة الكاشير POS",
+  "type": "single",
+  "difficulty": "applied",
+  "category": "needs",
+  "points": 4,
+  "minutes": 1,
+  "prompt": "بقالة صغيرة تريد كاشيرًا اقتصاديًا مع برنامج مبيعات. ما التوصية الأنسب؟",
+  "products": [
+   {
+    "sku": "KITI3-POS",
+    "name": "نظام كاشير مطاعم وكافيهات وبقالات TA POS Core i3 مع برنامج المبيعات",
+    "image": "https://cdn.salla.sa/XeKlKn/e2b1d702-c1fa-464e-b438-4e2ec1b4ba8a-500x500-umMCdacaiMIWxfJA9iqzwuGXB7uNrFHBz8mMZQnL.png"
+   },
+   {
+    "sku": "KIT-I5-POS",
+    "name": "نظام كاشير مطاعم وكافيهات TA POS Core i5 مع برنامج المبيعات",
+    "image": "https://cdn.salla.sa/XeKlKn/4b6cbb2b-db40-4cbc-aa5c-3c610d0723d1-500x500-f8fkzkGLZwfstgLPCPCZg8oMVQw7PZKTcS6x7nsl.jpg"
+   }
+  ],
+  "images": [
+   {
+    "sku": "KITI3-POS",
+    "url": "https://cdn.salla.sa/XeKlKn/e2b1d702-c1fa-464e-b438-4e2ec1b4ba8a-500x500-umMCdacaiMIWxfJA9iqzwuGXB7uNrFHBz8mMZQnL.png",
+    "role": "product"
+   },
+   {
+    "sku": "KIT-I5-POS",
+    "url": "https://cdn.salla.sa/XeKlKn/4b6cbb2b-db40-4cbc-aa5c-3c610d0723d1-500x500-f8fkzkGLZwfstgLPCPCZg8oMVQw7PZKTcS6x7nsl.jpg",
+    "role": "product"
+   }
+  ],
+  "options": [
+   {
+    "id": "a",
+    "text": "نظام كاشير Core i3 مع برنامج المبيعات",
+    "correct": true,
+    "why": "الأنسب اقتصاديًا للاستخدام الخفيف."
+   },
+   {
+    "id": "b",
+    "text": "نظام كاشير Core i5 مع برنامج المبيعات",
+    "correct": false,
+    "why": "أداء أعلى وسعر أعلى بلا حاجة فعلية."
+   },
+   {
+    "id": "c",
+    "text": "شاشة لمس بلا برنامج",
+    "correct": false,
+    "why": "العميل يحتاج البرنامج مع الجهاز."
+   },
+   {
+    "id": "d",
+    "text": "درج نقود فقط",
+    "correct": false,
+    "why": "ملحق وليس نظام كاشير."
+   }
+  ],
+  "correctOptionIds": [
+   "a"
+  ],
+  "rubric": "",
+  "explanation": "للبقالة الصغيرة والاستخدام الخفيف، Core i3 مع البرنامج كافٍ واقتصادي.",
+  "source": "catalog:KITI3-POS;KIT-I5-POS",
+  "scenario": {
+   "clientType": "بقالة صغيرة",
+   "business": "تجزئة",
+   "branches": 1,
+   "employees": 2,
+   "problem": "كاشير اقتصادي مع برنامج مبيعات",
+   "constraints": "ميزانية محدودة — استخدام خفيف"
+  }
+ },
+ {
+  "id": "S-NED-04",
+  "fingerprint": "fp-1b29d9d2b615",
+  "section": 6,
+  "sectionAr": "البصمة والأقفال",
+  "type": "single",
+  "difficulty": "applied",
+  "category": "needs",
+  "points": 4,
+  "minutes": 1,
+  "prompt": "محل يريد قفلًا ذكيًا لباب زجاجي في واجهة المحل. ما المنتج الأنسب؟",
+  "products": [
+   {
+    "sku": "GL500",
+    "name": "قفل باب زجاجي ذكي تي ايه لوك TA LOCK GL500",
+    "image": "https://cdn.salla.sa/XeKlKn/36ddefb3-e5fd-4723-9512-cc70d9f1fdf4-500x500-0mtFwacS0MWxLCJXAqmn5U0T098UHMLzMX4ivJJR.png"
+   },
+   {
+    "sku": "TA-280",
+    "name": "قفل أبواب مغناطيسي كهربائي (280 كجم / 600 رطل) TA ACCESS TA-280 Magnetic Door Lock",
+    "image": "https://cdn.salla.sa/XeKlKn/7eec096d-2ba4-4b17-b865-56a525a09a39-500x500-8AW5KXUFDmj86u9M91IQLkHWXrmt2OW1twO5dAlh.jpg"
+   },
+   {
+    "sku": "TA-Q9",
+    "name": "جهاز اكسس كنترول بقارئ QR Code والبطاقات TA SECURITY TA-Q9",
+    "image": "https://cdn.salla.sa/XeKlKn/648ecee0-cd44-4af2-b640-9e32a6582042-500x500-WDrBMF9VzXIoPa9plREaa56LvMaGnOx74OwbkK1j.png"
+   }
+  ],
+  "images": [
+   {
+    "sku": "GL500",
+    "url": "https://cdn.salla.sa/XeKlKn/36ddefb3-e5fd-4723-9512-cc70d9f1fdf4-500x500-0mtFwacS0MWxLCJXAqmn5U0T098UHMLzMX4ivJJR.png",
+    "role": "product"
+   },
+   {
+    "sku": "TA-280",
+    "url": "https://cdn.salla.sa/XeKlKn/7eec096d-2ba4-4b17-b865-56a525a09a39-500x500-8AW5KXUFDmj86u9M91IQLkHWXrmt2OW1twO5dAlh.jpg",
+    "role": "product"
+   },
+   {
+    "sku": "TA-Q9",
+    "url": "https://cdn.salla.sa/XeKlKn/648ecee0-cd44-4af2-b640-9e32a6582042-500x500-WDrBMF9VzXIoPa9plREaa56LvMaGnOx74OwbkK1j.png",
+    "role": "product"
+   }
+  ],
+  "options": [
+   {
+    "id": "a",
+    "text": "TA LOCK GL500 — قفل باب زجاجي ذكي",
+    "correct": true,
+    "why": "مصمم خصيصًا للأبواب الزجاجية."
+   },
+   {
+    "id": "b",
+    "text": "TA-280 — قفل مغناطيسي 280 كجم",
+    "correct": false,
+    "why": "قفل مغناطيسي عام للأبواب، وليس المخصص للزجاج."
+   },
+   {
+    "id": "c",
+    "text": "TA-Q9 — جهاز أكسس كنترول QR",
+    "correct": false,
+    "why": "قارئ تحكم بالدخول، وليس قفل باب زجاجي."
+   },
+   {
+    "id": "d",
+    "text": "قفل باب خشبي عادي",
+    "correct": false,
+    "why": "لا يناسب بابًا زجاجيًا ولا يوفر الذكاء المطلوب."
+   }
+  ],
+  "correctOptionIds": [
+   "a"
+  ],
+  "rubric": "",
+  "explanation": "GL500 قفل باب زجاجي ذكي — التطابق المباشر مع احتياج العميل.",
+  "source": "catalog:GL500;TA-280;TA-Q9",
+  "scenario": {
+   "clientType": "محل تجاري",
+   "business": "تجزئة",
+   "branches": 1,
+   "employees": 3,
+   "problem": "قفل ذكي لباب زجاجي",
+   "constraints": "باب زجاجي — واجهة محل"
+  }
+ },
+ {
+  "id": "S-ERR-01",
+  "fingerprint": "fp-0aa140492bbe",
+  "section": 11,
+  "sectionAr": "تنظيم صفوف العملاء",
+  "type": "single",
+  "difficulty": "applied",
+  "category": "errors",
+  "points": 4,
+  "minutes": 1,
+  "prompt": "مطعم مزدحم يعاني من تزاحم العملاء عند المدخل أثناء انتظار الطاولات. عُرض عليه هذا العرض: نظام انتظار لاسلكي TA_BP10 + طابعة فواتير حرارية + مصد مواقف ذكي TA-BLOCK-40 «لحل مشكلة انتظار العملاء داخل المطعم». ما الخطأ في هذا العرض؟",
+  "products": [
+   {
+    "sku": "TA_BP10",
+    "name": "نظام انتظار المطاعم اللاسلكي TA POS TA‑BP10",
+    "image": "https://cdn.salla.sa/XeKlKn/b4126f8f-49c2-4405-94b4-029d853d56ac-500x304-rqtLfxuXUMMATcF03PdA4sQ5tQxPBP88MMaEtHFf.png"
+   },
+   {
+    "sku": "TA-BLOCK-40",
+    "name": "مصد المواقف الذكي TA BLOCK 40",
+    "image": "https://cdn.salla.sa/XeKlKn/284e1ab6-11db-4a84-b1ae-893cfb43278a-500x500-tFyPZ1uMIN38tGWX2k5oY4e9RGi0YC9pbkfiHjyb.jpg"
+   },
+   {
+    "sku": "ta-900u",
+    "name": "طابعة فواتير حرارية تي ايه TA POS-900U",
+    "image": "https://cdn.salla.sa/XeKlKn/46a3f104-9803-429a-af42-115ad93a6ea5-500x500-E7Hz6nGFMh7XhU7qrNfPQYvV2EhpiqMJE5ZPTzmn.png"
+   }
+  ],
+  "images": [
+   {
+    "sku": "TA_BP10",
+    "url": "https://cdn.salla.sa/XeKlKn/b4126f8f-49c2-4405-94b4-029d853d56ac-500x304-rqtLfxuXUMMATcF03PdA4sQ5tQxPBP88MMaEtHFf.png",
+    "role": "front"
+   },
+   {
+    "sku": "TA-BLOCK-40",
+    "url": "https://cdn.salla.sa/XeKlKn/284e1ab6-11db-4a84-b1ae-893cfb43278a-500x500-tFyPZ1uMIN38tGWX2k5oY4e9RGi0YC9pbkfiHjyb.jpg",
+    "role": "front"
+   }
+  ],
+  "options": [
+   {
+    "id": "A",
+    "text": "تضمين مصد المواقف TA-BLOCK-40: فهو يحجز موقف سيارة ولا علاقة له بتنظيم انتظار العملاء داخل المطعم",
+    "correct": true,
+    "why": "المصد منتج مواقف سيارات (حماية موقف خاص من الوقوف غير المصرح به)؛ لا ينظّم طابور انتظار العملاء."
+   },
+   {
+    "id": "B",
+    "text": "تضمين طابعة الفواتير: فالمطعم لا يحتاج إلى طباعة فواتير أصلًا",
+    "correct": false,
+    "why": "ادعاء خاطئ؛ المطعم يحتاج طابعة فواتير لطباعة فواتير العملاء، وهي مكوّن صحيح في العرض."
+   },
+   {
+    "id": "C",
+    "text": "نظام الانتظار TA_BP10 خطأ لأنه يحتاج إلى إنترنت أرضي وخط هاتف ليعمل",
+    "correct": false,
+    "why": "ادعاء غير موثق؛ النظام لاسلكي بمدى إرسال واسع وإشعارات ضوئية وصوتية واهتزازية، ولم يُذكر اشتراط إنترنت أرضي."
+   },
+   {
+    "id": "D",
+    "text": "لا يوجد خطأ؛ العرض مكتمل ومناسب لمشكلة المطعم",
+    "correct": false,
+    "why": "يوجد خطأ واضح: مصد المواقف لا يخدم مشكلة انتظار العملاء داخل المطعم."
+   }
+  ],
+  "correctOptionIds": [
+   "A"
+  ],
+  "rubric": "إجابة واحدة صحيحة: تشخيص أن مصد المواقف منتج غير ذي صلة بمشكلة انتظار العملاء.",
+  "explanation": "نظام TA_BP10 هو الحل الصحيح لمشكلة المطعم (بيجر استدعاء لاسلكي بإشعارات ضوئية وصوتية واهتزازية). الخطأ هو إقحام مصد مواقف سيارات في عرض لحل مشكلة انتظار داخل المطعم.",
+  "source": "catalog:TA_BP10;TA-BLOCK-40;ta-900u",
+  "scenario": {
+   "clientType": "صاحب مطعم",
+   "business": "مطعم",
+   "branches": 1,
+   "employees": 12,
+   "problem": "تزاحم العملاء عند المدخل أثناء انتظار الطاولات",
+   "constraints": "الحل يجب أن ينظّم انتظار العملاء داخل المطعم"
+  },
+  "validated": true
+ },
+ {
+  "id": "S-ERR-02",
+  "fingerprint": "fp-35fcb92fca28",
+  "section": 9,
+  "sectionAr": "كاميرات المراقبة",
+  "type": "error_spot",
+  "difficulty": "analytical",
+  "category": "errors",
+  "points": 4,
+  "minutes": 1,
+  "prompt": "في الصورة: كاميرا خارجية Bullet مثبّتة داخل غرفة مكتب مغلقة. انقر على موضع الخطأ في الصورة (أو اختر وصف الخطأ):",
+  "products": [
+   {
+    "sku": "DS-2CE16K0T-LPFS",
+    "name": "كاميرا مراقبة خارجية هيكفيجن HIKVISION DS-2CE16K0T-LPFS",
+    "image": "https://cdn.salla.sa/XeKlKn/078fe3d6-c394-43ee-88b4-28fd6ab42b80-500x500-gaL3XPGbWjt9AonLRPTTJIRCueTLo16VqN0tFRTh.jpg"
+   }
+  ],
+  "images": [
+   {
+    "sku": "DS-2CE16K0T-LPFS",
+    "url": "https://cdn.salla.sa/XeKlKn/078fe3d6-c394-43ee-88b4-28fd6ab42b80-500x500-gaL3XPGbWjt9AonLRPTTJIRCueTLo16VqN0tFRTh.jpg",
+    "role": "product"
+   }
+  ],
+  "options": [
+   {
+    "id": "a",
+    "text": "تركيب كاميرا خارجية داخل غرفة مغلقة",
+    "correct": true,
+    "why": "الكاميرا الخارجية للواجهات؛ الداخلية أنسب وأرخص للغرف."
+   },
+   {
+    "id": "b",
+    "text": "لون الكاميرا غير مناسب",
+    "correct": false,
+    "why": "اللون ليس خطأ فنيًا."
+   },
+   {
+    "id": "c",
+    "text": "زاوية الكاميرا مرتفعة",
+    "correct": false,
+    "why": "الارتفاع ليس المشكلة هنا."
+   },
+   {
+    "id": "d",
+    "text": "لا يوجد خطأ",
+    "correct": false,
+    "why": "يوجد خطأ في اختيار نوع الكاميرا لمكان التركيب."
+   }
+  ],
+  "correctOptionIds": [
+   "a"
+  ],
+  "rubric": "",
+  "explanation": "الخطأ: استخدام كاميرا خارجية Bullet داخل غرفة مغلقة؛ الصحيح كاميرا داخلية Turret.",
+  "source": "catalog:DS-2CE16K0T-LPFS",
+  "hotspots": [
+   {
+    "x": 50,
+    "y": 45,
+    "label": "الكاميرا الخارجية داخل غرفة مغلقة",
+    "correct": true
+   },
+   {
+    "x": 15,
+    "y": 85,
+    "label": "قاعدة التثبيت",
+    "correct": false
+   },
+   {
+    "x": 85,
+    "y": 15,
+    "label": "عدسة الكاميرا",
+    "correct": false
+   }
+  ]
+ },
+ {
+  "id": "S-ERR-03",
+  "fingerprint": "fp-604d8f16ee5b",
+  "section": 9,
+  "sectionAr": "كاميرات المراقبة",
+  "type": "single",
+  "difficulty": "analytical",
+  "category": "errors",
+  "points": 4,
+  "minutes": 1,
+  "prompt": "مندوب باع لعميل 8 كاميرات IP جهازَ NVR بأربع قنوات PoE. ما الخطأ؟",
+  "products": [
+   {
+    "sku": "DS-7604NXI-K1/4P(B)",
+    "name": "جهاز تسجيل شبكي Hikvision DS-7604NXI-K1/4P(B) بدقة 4K مع 4 قنوات PoE وتقنية AcuSense",
+    "image": "https://cdn.salla.sa/XeKlKn/b3d66dec-a705-4137-b5b4-a4f52dc8dc2b-500x500-1JHjoBLkS5x2U3wYYYnOtkpYa7HwoFKXjA91IrpG.png"
+   },
+   {
+    "sku": "DS-7608NXI-K1/8P(B)",
+    "name": "جهاز تسجيل كاميرات HIKVISION DS-7608NXI-K1/8P(B)",
+    "image": "https://cdn.salla.sa/XeKlKn/6441a5b6-03c8-412c-9493-c20654083a7d-500x500-BcppYg8b6HduUJAwsLtM3xc92xaD5YdAh1beYA4f.png"
+   }
+  ],
+  "images": [
+   {
+    "sku": "DS-7604NXI-K1/4P(B)",
+    "url": "https://cdn.salla.sa/XeKlKn/b3d66dec-a705-4137-b5b4-a4f52dc8dc2b-500x500-1JHjoBLkS5x2U3wYYYnOtkpYa7HwoFKXjA91IrpG.png",
+    "role": "product"
+   },
+   {
+    "sku": "DS-7608NXI-K1/8P(B)",
+    "url": "https://cdn.salla.sa/XeKlKn/6441a5b6-03c8-412c-9493-c20654083a7d-500x500-BcppYg8b6HduUJAwsLtM3xc92xaD5YdAh1beYA4f.png",
+    "role": "product"
+   }
+  ],
+  "options": [
+   {
+    "id": "a",
+    "text": "عدد القنوات (4) أقل من عدد الكاميرات (8)",
+    "correct": true,
+    "why": "أربع كاميرات ستبقى بلا تسجيل."
+   },
+   {
+    "id": "b",
+    "text": "الكاميرات IP لا تعمل مع NVR",
+    "correct": false,
+    "why": "كاميرات IP تعمل مع NVR."
+   },
+   {
+    "id": "c",
+    "text": "PoE غير مناسب للكاميرات",
+    "correct": false,
+    "why": "PoE هو التغذية القياسية لكاميرات IP."
+   },
+   {
+    "id": "d",
+    "text": "لا يوجد خطأ",
+    "correct": false,
+    "why": "الخطأ واضح في عدد القنوات."
+   }
+  ],
+  "correctOptionIds": [
+   "a"
+  ],
+  "rubric": "",
+  "explanation": "قاعدة ذهبية: عدد قنوات NVR ≥ عدد الكاميرات. هنا يلزم NVR ثماني القنوات.",
+  "source": "catalog:DS-7604NXI-K1/4P(B);DS-7608NXI-K1/8P(B)"
+ },
+ {
+  "id": "S-ERR-04",
+  "fingerprint": "fp-5be86efd7916",
+  "section": 3,
+  "sectionAr": "برامج أبكس المحاسبية والإدارية",
+  "type": "single",
+  "difficulty": "analytical",
+  "category": "errors",
+  "points": 4,
+  "minutes": 1,
+  "prompt": "مندوب قال لعميل: «برنامج أبكس الأساسي يشمل كل مزايا الباقة المتقدمة». ما الخطأ؟",
+  "products": [
+   {
+    "sku": "APEX-BASIC",
+    "name": "برنامج أبكس السحابي Apex Software APEX ERP Cloud (الباقة الأساسية)",
+    "image": "https://cdn.salla.sa/XeKlKn/bd8af49f-8d40-45a2-a841-1d5b2757c523-500x500-mTooMiotPDbwZl0FNfVvpbTpzON0pUNnVN093pO2.jpg"
+   },
+   {
+    "sku": "APEX-ERP",
+    "name": "برنامج أبكس السحابي الباقة المتقدمة APEX ERP Cloud",
+    "image": "https://cdn.salla.sa/XeKlKn/01509b92-6115-43cd-99b2-1867be3b44f5-500x500-lqcM8Xan1bW3PND6ZH9q19fcV9kcmFUzhepGiBXU.jpg"
+   }
+  ],
+  "images": [
+   {
+    "sku": "APEX-BASIC",
+    "url": "https://cdn.salla.sa/XeKlKn/bd8af49f-8d40-45a2-a841-1d5b2757c523-500x500-mTooMiotPDbwZl0FNfVvpbTpzON0pUNnVN093pO2.jpg",
+    "role": "product"
+   },
+   {
+    "sku": "APEX-ERP",
+    "url": "https://cdn.salla.sa/XeKlKn/01509b92-6115-43cd-99b2-1867be3b44f5-500x500-lqcM8Xan1bW3PND6ZH9q19fcV9kcmFUzhepGiBXU.jpg",
+    "role": "product"
+   }
+  ],
+  "options": [
+   {
+    "id": "a",
+    "text": "الباقة الأساسية محدودة المزايا مقارنة بالمتقدمة",
+    "correct": true,
+    "why": "الأساسية باقة دخول؛ المتقدمة (ERP) أوسع نطاقًا."
+   },
+   {
+    "id": "b",
+    "text": "أبكس ليس برنامجًا سحابيًا",
+    "correct": false,
+    "why": "أبكس سحابي APEX ERP Cloud."
+   },
+   {
+    "id": "c",
+    "text": "لا توجد باقة أساسية",
+    "correct": false,
+    "why": "توجد باقة أساسية APEX-BASIC."
+   },
+   {
+    "id": "d",
+    "text": "لا يوجد خطأ",
+    "correct": false,
+    "why": "الادعاء غير صحيح ويضلل العميل."
+   }
+  ],
+  "correctOptionIds": [
+   "a"
+  ],
+  "rubric": "",
+  "explanation": "يجب عدم المساواة بين الباقتين؛ الأساسية محدودة والمتقدمة أشمل — والتوضيح الصادق يحمي الثقة.",
+  "source": "catalog:APEX-BASIC;APEX-ERP"
+ },
+ {
+  "id": "S-SIM-01",
+  "fingerprint": "fp-c522612a3e95",
+  "section": 7,
+  "sectionAr": "سنترالات IP والاتصالات — Yeastar",
+  "type": "scenario_chat",
+  "difficulty": "applied",
+  "category": "simulation",
+  "points": 6,
+  "minutes": 1,
+  "prompt": "محادثة عميل: صاحب مكتب صغير (6 موظفين) يسأل عن سنترال. تابع الحوار واختر أفضل رد في كل خطوة.",
+  "products": [
+   {
+    "sku": "63005P",
+    "name": "باندل سنترال شبكي Grandstream UCM6300A مع 5 هواتف GRP2601P (بدون خط خارجي)",
+    "image": "https://cdn.salla.sa/XeKlKn/c763af56-6351-44f2-8488-b0e9a19033bc-500x500-GvYcqY3Grmkk9Ej3yXYoQw8k0lALJjHvu7yt1kpb.png"
+   },
+   {
+    "sku": "63015P",
+    "name": "باندل سنترال Grandstream UCM6301 (يدعم خط خارجي) مع 5 هواتف سلكية GRP2601P",
+    "image": "https://cdn.salla.sa/XeKlKn/ef5e6bb5-9d9e-4561-abc7-9f5b2d4cc0f7-500x500-Wo1DTxM7xz2tl1QzWffKFOrvpWFL24J9ImkB5bId.webp"
+   }
+  ],
+  "images": [
+   {
+    "sku": "63005P",
+    "url": "https://cdn.salla.sa/XeKlKn/c763af56-6351-44f2-8488-b0e9a19033bc-500x500-GvYcqY3Grmkk9Ej3yXYoQw8k0lALJjHvu7yt1kpb.png",
+    "role": "product"
+   }
+  ],
+  "options": [],
+  "correctOptionIds": [],
+  "rubric": "كل خطوة من 2 درجات: جمع الاحتياج أولًا (2)، ربط نوع الهاتف بواقع الموقع (2)، الالتزام بقاعدة التسعير (2).",
+  "explanation": "المحادثة الصحيحة: اسأل أولًا، ثم رشّح حسب الواقع، ثم التزم بقاعدة التسعير الرسمية.",
+  "source": "catalog:63005P;63015P",
+  "scenario": {
+   "clientType": "صاحب مكتب صغير",
+   "business": "مكتب استشارات",
+   "branches": 1,
+   "employees": 6,
+   "problem": "يريد سنترالًا لـ 6 موظفين",
+   "constraints": "بلا خط أرضي"
+  },
+  "dialogueTurns": [
+   {
+    "customer": "عندي مكتب فيه 6 موظفين، وأريد سنترالًا يربطهم ببعض. عندنا خط أرضي؟ لا، ما عندنا خط أرضي.",
+    "choices": [
+     {
+      "text": "قبل أي ترشيح: أسأل عن عدد الموظفين والخط الأرضي والميزانية، ثم أرشح باقة UCM6300A بلا خط خارجي.",
+      "score": 2,
+      "feedback": "ممتاز — جمعت الاحتياج أولًا قبل الترشيح.",
+      "next": 1
+     },
+     {
+      "text": "أرشح فورًا باقة 63015P لأنها الأغلى.",
+      "score": 0,
+      "feedback": "خطأ — ترشيح قبل فهم الاحتياج، والباقة مبنية على سنترال بخط خارجي لا يحتاجه العميل.",
+      "next": 1
+     },
+     {
+      "text": "أقول له إن السنترالات لا تعمل بلا خط أرضي.",
+      "score": 0,
+      "feedback": "معلومة خاطئة — UCM6300A يعمل عبر SIP بلا خط أرضي.",
+      "next": 1
+     }
+    ]
+   },
+   {
+    "customer": "طيب، كم هاتف أحتاج؟ وهل الهواتف سلكية أم لاسلكية؟",
+    "choices": [
+     {
+      "text": "6 هواتف؛ وأسأله: هل توجد نقاط شبكة جاهزة؟ إن لم توجد أرشح هواتف Wi-Fi، وإن وجدت أرشح PoE سلكية.",
+      "score": 2,
+      "feedback": "ممتاز — ربطت الاختيار بواقع الموقع.",
+      "next": 2
+     },
+     {
+      "text": "8 هواتف لأن الباقة جاهزة هكذا.",
+      "score": 1,
+      "feedback": "جزئي — 6 تكفي؛ 8 فائض بلا مبرر.",
+      "next": 2
+     },
+     {
+      "text": "هاتف واحد يكفي للجميع.",
+      "score": 0,
+      "feedback": "خطأ — كل موظف يحتاج هاتفًا.",
+      "next": 2
+     }
+    ]
+   },
+   {
+    "customer": "كم السعر النهائي؟ أريد السعر الآن.",
+    "choices": [
+     {
+      "text": "أوضح قاعدة التسعير: آخذ مطلوبه كاملًا، ثم أجهّز عرضًا رسميًا بعد جمع العنوان الوطني والشهادة الضريبية والسجل التجاري، ولا أذكر سعرًا نهائيًا للعميل الآن.",
+      "score": 2,
+      "feedback": "ممتاز — التزمت بقاعدة التسعير الرسمية.",
+      "next": -1
+     },
+     {
+      "text": "أعطيه سعرًا تقريبيًا من رأسي.",
+      "score": 0,
+      "feedback": "خطأ جسيم — لا سعر لعميل قبل المطلوب والعرض الرسمي والمستندات.",
+      "next": -1
+     },
+     {
+      "text": "أرفض الحديث عن السعر نهائيًا.",
+      "score": 1,
+      "feedback": "جزئي — الصحيح توضيح الخطوة التالية لا الرفض الجاف.",
+      "next": -1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "S-SIM-02",
+  "fingerprint": "fp-3e940b1bff3d",
+  "section": 4,
+  "sectionAr": "حواجز مواقف السيارات",
+  "type": "order",
+  "difficulty": "applied",
+  "category": "simulation",
+  "points": 6,
+  "minutes": 1,
+  "prompt": "رتّب خطوات التعامل الصحيح مع عميل يريد تأمين مواقفه الخاصة، من الأولى إلى الأخيرة:",
+  "products": [
+   {
+    "sku": "TA-BLOCK-40",
+    "name": "مصد المواقف الذكي TA BLOCK 40",
+    "image": "https://cdn.salla.sa/XeKlKn/284e1ab6-11db-4a84-b1ae-893cfb43278a-500x500-tFyPZ1uMIN38tGWX2k5oY4e9RGi0YC9pbkfiHjyb.jpg"
+   }
+  ],
+  "images": [
+   {
+    "sku": "TA-BLOCK-40",
+    "url": "https://cdn.salla.sa/XeKlKn/284e1ab6-11db-4a84-b1ae-893cfb43278a-500x500-tFyPZ1uMIN38tGWX2k5oY4e9RGi0YC9pbkfiHjyb.jpg",
+    "role": "product"
+   }
+  ],
+  "options": [
+   {
+    "id": "a",
+    "text": "الترتيب الصحيح هو: استماع ← أسئلة ← ترشيح ← عرض رسمي ← تركيب ومتابعة",
+    "correct": true,
+    "why": "هذا هو التسلسل المهني الصحيح."
+   }
+  ],
+  "correctOptionIds": [
+   "a"
+  ],
+  "rubric": "الترتيب الصحيح: s1 ثم s2 ثم s3 ثم s4 ثم s5. كل خطوة في موضعها الصحيح = 1.2 درجة (المجموع 6).",
+  "explanation": "المندوب المحترف يستمع أولًا، ثم يسأل، ثم يرشّح، ثم يجهّز العرض الرسمي، ثم يتابع التركيب.",
+  "source": "catalog:TA-BLOCK-40",
+  "orderSteps": [
+   {
+    "id": "s1",
+    "text": "الاستماع لمشكلة العميل: سيارات الغرباء تقف في موقفه"
+   },
+   {
+    "id": "s2",
+    "text": "سؤاله عن عدد المواقف ونوع السطح (أسفلت/خرسانة) ووجود كهرباء قريبة"
+   },
+   {
+    "id": "s3",
+    "text": "ترشيح مصد المواقف الذكي المناسب (بطارية أو شمسي) مع شرح المزايا"
+   },
+   {
+    "id": "s4",
+    "text": "أخذ المطلوب كاملًا وتجهيز عرض رسمي بعد جمع المستندات المطلوبة"
+   },
+   {
+    "id": "s5",
+    "text": "الاتفاق على التركيب والمتابعة بعد التركيب"
+   }
+  ]
+ },
+ {
+  "id": "S-QUO-01",
+  "fingerprint": "fp-54f5fc81c423",
+  "section": 7,
+  "sectionAr": "سنترالات IP والاتصالات — Yeastar",
+  "type": "quotation",
+  "difficulty": "analytical",
+  "category": "quotation",
+  "points": 8,
+  "minutes": 1,
+  "prompt": "جهّز عرض سعر تدريبي: عميل (شركة، 8 موظفين، بلا خط أرضي) طلب باقة سنترال لـ 8 هواتف. اختر الباقة الصحيحة والكمية، ولاحظ وسم «سعر تدريبي» على أي سعر غير حقيقي، والضريبة 15%.",
+  "products": [
+   {
+    "sku": "63008P",
+    "name": "باندل سنترال Grandstream UCM6300A (بدون خط خارجي) مع 8 هواتف سلكية GRP2601P",
+    "image": "https://cdn.salla.sa/XeKlKn/70455eb2-c8b9-40ad-a58d-078eb740a15f-500x500-6pYEkxsDbm7ynFaq21NEvHIeaPkuKj2RoOkMqIjr.webp"
+   },
+   {
+    "sku": "63008W",
+    "name": "باندل سنترال Grandstream UCM6300A (بدون خط خارجي) مع 8 هواتف واي فاي GRP2601W",
+    "image": "https://cdn.salla.sa/XeKlKn/0d1e6752-86fe-4b54-a8c9-42ded176bd94-500x500-BSVDTa7riHMywUBZWjyEyK0eDW2jUNh8OdVsJjMZ.webp"
+   },
+   {
+    "sku": "63005P",
+    "name": "باندل سنترال شبكي Grandstream UCM6300A مع 5 هواتف GRP2601P (بدون خط خارجي)",
+    "image": "https://cdn.salla.sa/XeKlKn/c763af56-6351-44f2-8488-b0e9a19033bc-500x500-GvYcqY3Grmkk9Ej3yXYoQw8k0lALJjHvu7yt1kpb.png"
+   }
+  ],
+  "images": [
+   {
+    "sku": "63008P",
+    "url": "https://cdn.salla.sa/XeKlKn/70455eb2-c8b9-40ad-a58d-078eb740a15f-500x500-6pYEkxsDbm7ynFaq21NEvHIeaPkuKj2RoOkMqIjr.webp",
+    "role": "product"
+   },
+   {
+    "sku": "63008W",
+    "url": "https://cdn.salla.sa/XeKlKn/0d1e6752-86fe-4b54-a8c9-42ded176bd94-500x500-BSVDTa7riHMywUBZWjyEyK0eDW2jUNh8OdVsJjMZ.webp",
+    "role": "product"
+   }
+  ],
+  "options": [
+   {
+    "id": "a",
+    "text": "الباقة الصحيحة: 63008P × 1 (سعر حقيقي 2750 ريال) — تطابق 8 موظفين بلا خط أرضي وهواتف سلكية",
+    "correct": true,
+    "why": "الاختيار الصحيح."
+   }
+  ],
+  "correctOptionIds": [
+   "a"
+  ],
+  "rubric": "اختيار الباقة الصحيحة 63008P (4 درجات) + الكمية 1 (1 درجة) + عدم إضافة ملحقات غير مطلوبة (1 درجة) + حساب الضريبة 15% بشكل صحيح (1 درجة) + وسم «سعر تدريبي» على أي سعر غير حقيقي (1 درجة).",
+  "explanation": "العميل: 8 موظفين، بلا خط أرضي، هواتف سلكية = باقة 63008P بسعرها الحقيقي 2750 ريال + ضريبة 15% عند الانطباق. تذكير: هذا تدريبي؛ العرض الرسمي للعميل يتطلب المطلوب كاملًا والمستندات (العنوان الوطني، الشهادة الضريبية، السجل التجاري).",
+  "source": "catalog:63008P;63008W;63005P",
+  "scenario": {
+   "clientType": "شركة",
+   "business": "مكتب تجاري",
+   "branches": 1,
+   "employees": 8,
+   "problem": "باقة سنترال لـ 8 موظفين بلا خط أرضي",
+   "constraints": "بلا خط أرضي — 8 هواتف"
+  },
+  "quotation": {
+   "clientRequest": "شركة تطلب باقة سنترال لـ 8 موظفين، بلا خط أرضي، هواتف سلكية PoE.",
+   "catalog": [
+    {
+     "sku": "63008P",
+     "name": "باقة سنترال UCM6300A مع 8 هواتف GRP2601P (بدون خط خارجي)",
+     "image": "https://cdn.salla.sa/XeKlKn/70455eb2-c8b9-40ad-a58d-078eb740a15f-500x500-6pYEkxsDbm7ynFaq21NEvHIeaPkuKj2RoOkMqIjr.webp",
+     "priceSAR": 2750,
+     "priceNote": "سعر حقيقي"
+    },
+    {
+     "sku": "63008W",
+     "name": "باقة سنترال UCM6300A مع 8 هواتف واي فاي GRP2601W (بدون خط خارجي)",
+     "image": "https://cdn.salla.sa/XeKlKn/0d1e6752-86fe-4b54-a8c9-42ded176bd94-500x500-BSVDTa7riHMywUBZWjyEyK0eDW2jUNh8OdVsJjMZ.webp",
+     "priceSAR": 2850,
+     "priceNote": "سعر حقيقي"
+    },
+    {
+     "sku": "63005P",
+     "name": "باقة سنترال UCM6300A مع 5 هواتف GRP2601P (بدون خط خارجي)",
+     "image": "https://cdn.salla.sa/XeKlKn/c763af56-6351-44f2-8488-b0e9a19033bc-500x500-GvYcqY3Grmkk9Ej3yXYoQw8k0lALJjHvu7yt1kpb.png",
+     "priceSAR": 1975,
+     "priceNote": "سعر حقيقي"
+    },
+    {
+     "sku": "PHONE-GRP2601P",
+     "name": "هاتف شبكي إضافي Grandstream GRP2601P",
+     "image": "https://cdn.salla.sa/XeKlKn/e8ddb6dd-6b66-448e-965e-da6aa0f0310f-500x500-YQpCx56huAqrwsAwIbtzZunnNBaDj1tKX3OVSyO5.jpg",
+     "priceSAR": null,
+     "priceNote": "سعر تدريبي"
+    },
+    {
+     "sku": "GWN7660",
+     "name": "أكسس بوينت Grandstream GWN7660 Wi-Fi 6",
+     "image": "https://cdn.salla.sa/XeKlKn/20d89c41-23cd-4f6b-836e-fac132f9b1a1-500x500-gCMJD2BCAqaAtFqmfzeUirflEIapexPeCLhghKhV.png",
+     "priceSAR": null,
+     "priceNote": "سعر تدريبي"
+    }
+   ],
+   "taxNote": "ضريبة القيمة المضافة 15% تُحسب على المجموع عند الانطباق. هذا عرض تدريبي وليس عرضًا رسميًا للعميل."
+  }
+ }
+]
