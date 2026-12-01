@@ -3,7 +3,6 @@
 'use strict';
 const LS_KEY = 'ta-assessment-v1';
 const EXAM_SECONDS = 1800, TOTAL_Q = 25, TOTAL_POINTS = 100, PASS = 80;
-const ADMIN_DEFAULT_CODE = 'TA-ADMIN-2026';
 const GRANDSTREAM_PRICES = { '63005P': 1975, '63005W': 2050, '63008P': 2750, '63008W': 2850, '63015P': 2150, '63015W': 2250, '63018P': 2875, '63018W': 2975 };
 const TRAINING_TAG = 'سعر تدريبي';
 const CATS = { image_analysis: 'تحليل صور', technical: 'تفكير فني', needs: 'احتياجات العميل', errors: 'اكتشاف الأخطاء', simulation: 'محاكاة', quotation: 'عرض سعر' };
@@ -14,6 +13,30 @@ const fmtSAR = n => (Number(n) || 0).toLocaleString('en-US') + ' ريال';
 const fmtTime = s => { s = Math.max(0, Math.floor(s)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
 const todayStr = () => new Date().toISOString().slice(0, 10);
 function hashStr(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+/* ---------- admin passwords: hash fingerprint only, never plain text ---------- */
+// Admin passwords are stored ONLY as a hash (local fingerprint). No default password
+// exists anywhere in the code. This is a local-only check, not server auth.
+function adminHash(pw) {
+  let h = hashStr('ta-admin-salt:' + pw);
+  for (let i = 0; i < 500; i++) h = hashStr('ta-admin-round:' + i + ':' + h);
+  return h.toString(16).padStart(8, '0');
+}
+const currentAdmin = () => (DB.admins || []).find(a => a.id === DB.adminId) || null;
+const isPrimaryAdmin = () => currentAdmin() && currentAdmin().primary === true;
+function ensureAdminsArray() { if (!Array.isArray(DB.admins)) DB.admins = []; }
+// Migration: an old locally-saved admin code/hash becomes the primary admin account
+// (Islam, the owner) with the same fingerprint — no reset is asked for. The plain-text
+// field (if present) is hashed once here, then deleted; it is never stored afterwards.
+function migrateAdmins() {
+  ensureAdminsArray();
+  if (DB.admins.length) { delete DB.adminCode; delete DB.adminCodeHash; return; }
+  if (typeof DB.adminCodeHash === 'string' && DB.adminCodeHash) {
+    DB.admins.push({ id: uid('adm'), name: 'إسلام', hash: DB.adminCodeHash, createdAt: todayStr(), primary: true });
+  } else if (typeof DB.adminCode === 'string' && DB.adminCode) {
+    DB.admins.push({ id: uid('adm'), name: 'إسلام', hash: adminHash(DB.adminCode), createdAt: todayStr(), primary: true });
+  }
+  delete DB.adminCode; delete DB.adminCodeHash;
+}
 function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function shuffle(arr, rnd) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function uid(p) { return (p || 'id') + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7); }
@@ -22,13 +45,39 @@ function download(name, content, mime) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
-const examLinkFor = t => location.origin + location.pathname + '?code=' + t.code;
+/* ---------- trainee code rule (manager, Dec 2026): NAME-YYYY-MM ---------- */
+// Code format: Latin transliteration of the trainee's name + creation year + month.
+// Short vowels are not written in Arabic names, so transliteration is consonant-based
+// (e.g. محمود شعبان -> MHMOUD-SHABAN); the seeded Mahmoud code uses the manager-given
+// form MAHMOUD-2026-12. No code without month and year is ever saved.
+const AR_LATIN = { 'ا': 'A', 'أ': 'A', 'إ': 'A', 'آ': 'A', 'ب': 'B', 'ت': 'T', 'ث': 'TH', 'ج': 'J', 'ح': 'H', 'خ': 'KH', 'د': 'D', 'ذ': 'DH', 'ر': 'R', 'ز': 'Z', 'س': 'S', 'ش': 'SH', 'ص': 'S', 'ض': 'D', 'ط': 'T', 'ظ': 'Z', 'ع': 'A', 'غ': 'GH', 'ف': 'F', 'ق': 'Q', 'ك': 'K', 'ل': 'L', 'م': 'M', 'ن': 'N', 'ه': 'H', 'ة': 'A', 'و': 'OU', 'ي': 'I', 'ى': 'A', 'ء': '', 'ؤ': 'OU', 'ئ': 'I' };
+function latinName(name) {
+  const clean = (name || '').replace(/[ًٌٍَُِّْـ]/g, '');
+  let out = '';
+  for (const ch of clean) {
+    if (/[A-Za-z0-9]/.test(ch)) out += ch.toUpperCase();
+    else if (AR_LATIN[ch]) out += AR_LATIN[ch];
+    else if (ch === ' ' || ch === '-') out += '-';
+  }
+  return out.replace(/-+/g, '-').replace(/^-|-$/g, '');
+}
+function isValidTraineeCode(code) { return /^[A-Z0-9]+(-[A-Z0-9]+)*-\d{4}-\d{2}(-\d+)?$/.test(code || ''); }
+function traineeCodeFor(name, when) {
+  const d = when || new Date();
+  const ym = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+  let base = latinName(name);
+  if (base.length < 3) base = 'TA';
+  let code = base + '-' + ym, n = 2;
+  while (DB.trainees.some(t => t.code === code)) { code = base + '-' + ym + '-' + n; n++; }
+  return code;
+}
+const examLinkFor = t => (t.examLink ? t.examLink : location.origin + location.pathname + '?code=' + t.code);
 function traineeWhatsMessage(t) {
   return 'مرحبًا ' + t.name + '،\n'
     + 'تم تفعيل اختبار التقييم الذكي لمندوبي المبيعات — شركة طيف الألماس التجارية.\n'
     + 'رابط الاختبار: ' + examLinkFor(t) + '\n'
     + 'كود الدخول: ' + t.code + '\n'
-    + 'التعليمات: مدة الاختبار 30 دقيقة، 25 سؤالًا، محاولة واحدة فقط. أدخل الكود واضغط «بدء الاختبار»، وأجب عن كل الأسئلة قبل انتهاء الوقت. بالتوفيق!';
+    + 'التعليمات: مدة الاختبار 30 دقيقة، 25 سؤالًا، محاولة واحدة فقط. أدخل الكود واضغط «بدء الاختبار»، وأجب عن كل الأسئلة قبل انتهاء الوقت. لا تغلق الصفحة أثناء الاختبار. بالتوفيق!';
 }
 function copyText(txt, okMsg) {
   const done = () => alert(okMsg || 'تم النسخ.');
@@ -57,11 +106,11 @@ function reducedMotion() {
 /* ---------- database ---------- */
 function defaultDB() {
   return {
-    version: 1, adminCode: ADMIN_DEFAULT_CODE, adminAuthed: false,
+    version: 1, admins: [], adminId: null, adminAuthed: false,
     trainees: [
       { id: 'tr-demo1', name: 'متدرب تجريبي 1', role: 'مندوب مبيعات', code: 'DEMO-2026', examActive: true, status: 'not-started', createdAt: todayStr() },
       { id: 'tr-demo2', name: 'متدرب تجريبي 2', role: 'مندوب مبيعات', code: 'DEMO-2026-B', examActive: true, status: 'not-started', createdAt: todayStr() },
-      { id: 'tr-mahmoud', name: 'محمود شعبان', role: 'مندوب مبيعات', code: 'MAHMOUD-2026', examActive: false, status: 'not-started', createdAt: todayStr(), note: 'المتدرب الأول الحقيقي — بانتظار اعتماد المدير' }
+      { id: 'tr-mahmoud', name: 'محمود شعبان', role: 'مندوب مبيعات فرع الخبر', whatsapp: '0546859960', code: 'MAHMOUD-2026-12', examLink: 'https://ta-intelligent-sales-assessment.vercel.app/?code=MAHMOUD-2026-12', examActive: false, status: 'not-started', createdAt: todayStr(), note: 'المتدرب الأول الحقيقي — بانتظار اعتماد المدير' }
     ],
     attempts: []
   };
@@ -70,9 +119,25 @@ let DB = defaultDB();
 function saveDB() { try { localStorage.setItem(LS_KEY, JSON.stringify(DB)); } catch (e) { console.warn('save failed', e); } }
 function loadDB() {
   try { const raw = localStorage.getItem(LS_KEY); if (raw) { const d = JSON.parse(raw); if (d && d.trainees) DB = d; } } catch (e) { console.warn('load failed', e); }
+  migrateAdmins();
+  // A stored session pointing at an admin that no longer exists must re-login.
+  if (DB.adminAuthed && !currentAdmin()) { DB.adminAuthed = false; DB.adminId = null; }
   if (!DB.trainees.find(t => t.code === 'DEMO-2026')) DB.trainees.unshift(defaultDB().trainees[0]);
   if (!DB.trainees.find(t => t.code === 'DEMO-2026-B')) DB.trainees.splice(1, 0, defaultDB().trainees[1]);
   if (!DB.trainees.find(t => t.name === 'محمود شعبان')) DB.trainees.push(defaultDB().trainees[2]);
+  // Merge manager-provided contact data into an already-stored Mahmoud record
+  // (browsers that opened the platform before this update keep their stored copy).
+  // Only fills missing fields; never touches examActive.
+  const m = DB.trainees.find(t => t.name === 'محمود شعبان');
+  if (m) {
+    if (m.role === 'مندوب مبيعات') m.role = 'مندوب مبيعات فرع الخبر';
+    if (!m.whatsapp) m.whatsapp = '0546859960';
+    // Coding rule (manager, Dec 2026): trainee code must include month+year.
+    // Migrate a stored copy that still carries the old code/link.
+    if (m.code === 'MAHMOUD-2026') m.code = 'MAHMOUD-2026-12';
+    if (!m.examLink || m.examLink === 'https://ta-intelligent-sales-assessment.vercel.app/?code=MAHMOUD-2026') m.examLink = 'https://ta-intelligent-sales-assessment.vercel.app/?code=MAHMOUD-2026-12';
+    saveDB();
+  }
 }
 loadDB();
 
@@ -169,15 +234,57 @@ function generateExam(trainee, attemptNo) {
     { category: 'image_analysis', count: 8 }, { category: 'technical', count: 6 },
     { category: 'needs', count: 4 }, { category: 'errors', count: 4 },
     { category: 'simulation', count: 2 }, { category: 'quotation', count: 1 }];
+  // Difficulty quotas per category (fairness: every model is balanced —
+  // foundation 7 / applied 13 / analytical 5 of 25, matching the bank mix
+  // 29/51/20). Points are category-determined, so quotas never change the
+  // 100-point total. Quotas sum to the category counts above.
+  const DIFF_QUOTA = {
+    image_analysis: { foundation: 3, applied: 4, analytical: 1 },
+    technical: { foundation: 2, applied: 3, analytical: 1 },
+    needs: { foundation: 1, applied: 2, analytical: 1 },
+    errors: { foundation: 1, applied: 2, analytical: 1 },
+    simulation: { foundation: 0, applied: 1, analytical: 1 },
+    quotation: { foundation: 0, applied: 1, analytical: 0 } };
+  const DIFFS = ['foundation', 'applied', 'analytical'];
   const picked = [];
   const used = new Set();
+  // Reserve one slot for an integrative (cross-section) question when one
+  // is available: it counts toward its own category/difficulty quota, so
+  // every model contains at least one cross-section scenario.
+  let reserved = null;
+  {
+    const pool = freshFirst(shuffle(BANK.filter(q => q.integrative && !used.has(q.id)), rnd));
+    if (pool.length) { reserved = pool[0]; used.add(reserved.id); picked.push(reserved); }
+  }
   for (const d of dist) {
-    const pool = freshFirst(shuffle(BANK.filter(q => q.category === d.category && !used.has(q.id)), rnd));
-    // Quotation slot: prefer the interactive builder (catalog-bearing) so
-    // every exam includes the quotation simulator; judgment-style
-    // quotation questions stay in the pool as fallback.
-    if (d.category === 'quotation') pool.sort((a, b) => (((b.quotation && b.quotation.catalog && b.quotation.catalog.length) ? 1 : 0) - ((a.quotation && a.quotation.catalog && a.quotation.catalog.length) ? 1 : 0)));
-    for (const q of pool.slice(0, d.count)) { used.add(q.id); picked.push(q); }
+    const quota = Object.assign({}, DIFF_QUOTA[d.category]);
+    if (reserved && reserved.category === d.category) {
+      // The reserved question takes one slot of its category. If its own
+      // difficulty quota is already 0 (e.g. a quotation/analytical
+      // integrative question), take the slot from the largest remaining
+      // quota instead, so the category count (hence points) stays exact.
+      if ((quota[reserved.difficulty] || 0) > 0) quota[reserved.difficulty]--;
+      else for (const diff of ['applied', 'foundation', 'analytical']) { if ((quota[diff] || 0) > 0) { quota[diff]--; break; } }
+    }
+    let need = 0;
+    for (const diff of DIFFS) {
+      const n = quota[diff] || 0;
+      const pool = freshFirst(shuffle(BANK.filter(q => q.category === d.category && q.difficulty === diff && !used.has(q.id)), rnd));
+      // Quotation slot: prefer the interactive builder (catalog-bearing) so
+      // every exam includes the quotation simulator; judgment-style
+      // quotation questions stay in the pool as fallback.
+      if (d.category === 'quotation') pool.sort((a, b) => (((b.quotation && b.quotation.catalog && b.quotation.catalog.length) ? 1 : 0) - ((a.quotation && a.quotation.catalog && a.quotation.catalog.length) ? 1 : 0)));
+      for (const q of pool.slice(0, n)) { used.add(q.id); picked.push(q); }
+      need += n - Math.min(n, pool.length);
+    }
+    if (need > 0) {
+      // Bucket shortfall (only with a partial bank): fill from the same
+      // category, any difficulty, preferring applied, then foundation.
+      const rest = freshFirst(shuffle(BANK.filter(q => q.category === d.category && !used.has(q.id)), rnd));
+      const pref = { applied: 0, foundation: 1, analytical: 2 };
+      rest.sort((a, b) => pref[a.difficulty] - pref[b.difficulty]);
+      for (const q of rest.slice(0, need)) { used.add(q.id); picked.push(q); }
+    }
   }
   // Fill any shortfall from remaining bank (keeps 25 even with a partial bank)
   if (picked.length < TOTAL_Q) {
@@ -185,18 +292,27 @@ function generateExam(trainee, attemptNo) {
     for (const q of rest.slice(0, TOTAL_Q - picked.length)) { used.add(q.id); picked.push(q); }
   }
   // Section-coverage repair (mirrors data/validate-questions.py gen_exam):
-  // a category-first pick can miss thin sections (10 has 4 questions, 11
-  // has 3). Up to 3 passes: for each missing section, swap a picked
+  // a category-first pick can miss thin sections (10 has 16 questions, 11
+  // has 11). Up to 3 passes: for each missing section, swap a picked
   // question — never one from sections 10/11, which are thin and must be
-  // preserved — with a same-category candidate from the missing section.
-  // Unlike validate.py's cands[0], the candidate is picked with rnd, so
-  // the repair itself does not pin one question on every trainee.
+  // preserved — with a same-category candidate from the missing section,
+  // same difficulty first (quotas preserved), any difficulty in the same
+  // category as fallback (quota drifts by at most 1 per swap). Two guards
+  // stop the old ping-pong (one seed in 220 used to miss a section):
+  // a slot already repaired in this generation is never swapped again
+  // (protectedSlots), and a question that is the sole representative of
+  // its section is never swapped out (swapping it would un-cover it).
   // Category counts (hence points: 100) are preserved by same-category swaps.
+  // The reserved integrative slot is protected too: a repair must never
+  // swap out the model's guaranteed cross-section question.
+  const protectedSlots = new Set(reserved ? [0] : []);
   for (let pass = 0; pass < 3; pass++) {
     const covered = new Set(picked.map(q => q.section));
     const missing = [];
     for (let s = 1; s <= 11; s++) if (!covered.has(s)) missing.push(s);
     if (!missing.length) break;
+    const secCount = {};
+    picked.forEach(q => { secCount[q.section] = (secCount[q.section] || 0) + 1; });
     for (const s of missing) {
       const usedIds = new Set(picked.map(q => q.id));
       // Try replaceable slots in order of most candidates for this section
@@ -205,13 +321,24 @@ function generateExam(trainee, attemptNo) {
       // a single forced question (e.g. Q-079 is the only image_analysis
       // question in section 10). Within a slot, prefer a question the
       // trainee has not seen; fall back to a seen one only if necessary.
-      const slots = shuffle(picked.map((q, i) => i).filter(i => picked[i].section !== 10 && picked[i].section !== 11), rnd);
-      const candCount = i => BANK.filter(q => q.section === s && q.category === picked[i].category && !usedIds.has(q.id)).length;
-      slots.sort((a, b) => candCount(b) - candCount(a));
-      const candsFor = i => freshFirst(shuffle(BANK.filter(q => q.section === s && q.category === picked[i].category && !usedIds.has(q.id)), rnd));
+      const slots = shuffle(picked.map((q, i) => i).filter(i => !protectedSlots.has(i) && picked[i].section !== 10 && picked[i].section !== 11 && (secCount[picked[i].section] || 0) >= 2), rnd);
+      const candsFor = (i, sameDiff) => freshFirst(shuffle(BANK.filter(q => q.section === s && q.category === picked[i].category && (!sameDiff || q.difficulty === picked[i].difficulty) && !usedIds.has(q.id)), rnd));
+      const candCount = (i, sameDiff) => BANK.filter(q => q.section === s && q.category === picked[i].category && (!sameDiff || q.difficulty === picked[i].difficulty) && !usedIds.has(q.id)).length;
       let placed = false;
-      for (const i of slots) { const c = candsFor(i); if (c.length && !prevUsed.has(c[0].id)) { picked[i] = c[0]; placed = true; break; } }
-      if (!placed) for (const i of slots) { const c = candsFor(i); if (c.length) { picked[i] = c[0]; placed = true; break; } }
+      for (const sameDiff of [true, false]) {
+        if (placed) break;
+        const ordered = slots.slice().sort((a, b) => candCount(b, sameDiff) - candCount(a, sameDiff));
+        for (const i of ordered) {
+          const c = candsFor(i, sameDiff);
+          if (!c.length) continue;
+          const pick = c.find(q => !prevUsed.has(q.id)) || c[0];
+          const oldSection = picked[i].section;
+          picked[i] = pick; protectedSlots.add(i); usedIds.add(pick.id);
+          secCount[oldSection] = (secCount[oldSection] || 0) - 1;
+          secCount[s] = (secCount[s] || 0) + 1;
+          placed = true; break;
+        }
+      }
     }
   }
   const questions = shuffle(picked, rnd).map(q => {
@@ -469,7 +596,7 @@ function renderWelcome() {
       <button class="btn btn-gold" id="startBtn">بدء الاختبار</button>
       <button class="btn btn-ghost" id="checkBtn">التحقق من الكود</button>
     </div>
-    <p class="muted small" style="margin-top:14px">كود تجريبي للاطلاع: <code>DEMO-2026</code> — وللمدير: لوحة المدير من الأعلى برمز <code>TA-ADMIN-2026</code>.</p>
+    <p class="muted small" style="margin-top:14px">كود تجريبي للاطلاع: <code>DEMO-2026</code> — وللمدير: لوحة المدير من الأعلى برقمه السري الخاص.</p>
   </section>`;
   const check = () => {
     const t = findTrainee($('#codeInput').value);
@@ -989,17 +1116,42 @@ let adminTab = 'overview', adminAttemptId = null, adminTraineeId = null, lastAdd
 function renderAdmin() {
   const app = $('#app');
   if (!DB.adminAuthed) {
+    // First run on this browser: no admin yet — create the primary admin (Islam, owner/founder).
+    if (!DB.admins.length) {
+      app.innerHTML = `<section class="card" style="max-width:520px;margin:0 auto">
+        <div style="text-align:center"><img src="assets/ta-logo.png" alt="شعار طيف الألماس التجارية TA" style="height:84px" onerror="this.style.display='none'"></div>
+        <h2 style="text-align:center">لوحة المدير</h2>
+        <p class="muted">لا يوجد مدير بعد على هذا المتصفح. أنشئ حساب المدير الرئيسي (المالك) — الاسم والرقم السري يُحفظان محليًا فقط، والرقم السري يُحفظ كبصمة تجزئة ولا يظهر نصًا صريحًا أبدًا.</p>
+        <div class="field"><label for="adminSetupName">اسم المدير الرئيسي</label><input id="adminSetupName" value="إسلام" autocomplete="off"></div>
+        <div class="field"><label for="adminSetupPass">الرقم السري (6 أحرف/أرقام على الأقل)</label><input id="adminSetupPass" type="password" placeholder="رقم سري جديد" autocomplete="new-password"></div>
+        <div class="field"><label for="adminSetupPass2">تأكيد الرقم السري</label><input id="adminSetupPass2" type="password" placeholder="أعد كتابة الرقم السري" autocomplete="new-password"></div>
+        <div id="adminMsg"></div>
+        <button class="btn btn-navy" id="adminSetup">إنشاء المدير الرئيسي ودخول</button>
+      </section>`;
+      $('#adminSetup').onclick = () => {
+        const name = $('#adminSetupName').value.trim() || 'إسلام';
+        const p1 = $('#adminSetupPass').value, p2 = $('#adminSetupPass2').value;
+        if (p1.length < 6) { $('#adminMsg').innerHTML = '<div class="alert alert-danger">الرقم السري يجب أن يكون 6 أحرف/أرقام على الأقل.</div>'; return; }
+        if (p1 !== p2) { $('#adminMsg').innerHTML = '<div class="alert alert-danger">تأكيد الرقم السري غير مطابق.</div>'; return; }
+        const a = { id: uid('adm'), name, hash: adminHash(p1), createdAt: todayStr(), primary: true };
+        DB.admins.push(a); DB.adminId = a.id; DB.adminAuthed = true; saveDB(); renderAdmin();
+      };
+      return;
+    }
+    // Existing admins: choose a name, then enter that admin's password.
     app.innerHTML = `<section class="card" style="max-width:520px;margin:0 auto">
       <div style="text-align:center"><img src="assets/ta-logo.png" alt="شعار طيف الألماس التجارية TA" style="height:84px" onerror="this.style.display='none'"></div>
       <h2 style="text-align:center">لوحة المدير</h2>
-      <p class="muted">دخول المدير برمز خاص. الرمز الافتراضي: <code>TA-ADMIN-2026</code> (قابل للتغيير من داخل اللوحة).</p>
-      <div class="field"><label for="adminCode">رمز المدير</label><input id="adminCode" type="password" placeholder="أدخل رمز المدير"></div>
+      <p class="muted">اختر اسم المدير ثم أدخل رقمه السري.</p>
+      <div class="field"><label for="adminSelect">اسم المدير</label><select id="adminSelect">${DB.admins.map(a => `<option value="${esc(a.id)}">${esc(a.name)}${a.primary ? ' (رئيسي)' : ''}</option>`).join('')}</select></div>
+      <div class="field"><label for="adminCode">الرقم السري</label><input id="adminCode" type="password" placeholder="أدخل الرقم السري" autocomplete="current-password"></div>
       <div id="adminMsg"></div>
       <button class="btn btn-navy" id="adminLogin">دخول</button>
     </section>`;
     $('#adminLogin').onclick = () => {
-      if ($('#adminCode').value.trim() === DB.adminCode) { DB.adminAuthed = true; saveDB(); renderAdmin(); }
-      else $('#adminMsg').innerHTML = '<div class="alert alert-danger">رمز المدير غير صحيح.</div>';
+      const a = DB.admins.find(x => x.id === $('#adminSelect').value);
+      if (a && adminHash($('#adminCode').value) === a.hash) { DB.adminId = a.id; DB.adminAuthed = true; saveDB(); renderAdmin(); }
+      else $('#adminMsg').innerHTML = '<div class="alert alert-danger">الاسم أو الرقم السري غير صحيح.</div>';
     };
     $('#adminCode').addEventListener('keydown', e => { if (e.key === 'Enter') $('#adminLogin').click(); });
     return;
@@ -1047,7 +1199,7 @@ function renderAdmin() {
   $('#importBackup').addEventListener('change', e => {
     const f = e.target.files[0]; if (!f) return;
     const rd = new FileReader();
-    rd.onload = () => { try { const d = JSON.parse(rd.result); if (!d.trainees || !d.attempts) throw new Error('bad file'); DB = d; saveDB(); alert('تم استيراد النسخة الاحتياطية بنجاح.'); renderAdmin(); } catch (err) { alert('ملف النسخة الاحتياطية غير صالح.'); } };
+    rd.onload = () => { try { const d = JSON.parse(rd.result); if (!d.trainees || !d.attempts) throw new Error('bad file'); DB = d; migrateAdmins(); DB.adminAuthed = false; DB.adminId = null; saveDB(); alert('تم استيراد النسخة الاحتياطية بنجاح. سجّل دخول المدير مجددًا.'); renderAdmin(); } catch (err) { alert('ملف النسخة الاحتياطية غير صالح.'); } };
     rd.readAsText(f);
   });
   const body = $('#adminBody');
@@ -1089,7 +1241,8 @@ function renderAdminTrainees(body) {
   const lastAdded = lastAddedId ? DB.trainees.find(x => x.id === lastAddedId) : null;
   body.innerHTML = `
   <div class="alert alert-info"><strong>قيد صريح — سجل المتدرب:</strong> سجل المتدرب في هذه النسخة الثابتة محلي على متصفح الجهاز الذي أُجري عليه الاختبار، مع تصدير/استيراد JSON كامل من لوحة المدير. حساب متدرب حقيقي متزامن بين الأجهزة يتطلب قاعدة بيانات خادم (Supabase) كخطوة تالية باعتماد المدير — وهي غير موجودة حاليًا.</div>
-  ${lastAdded ? `<div class="alert alert-ok"><strong>تمت الإضافة: ${esc(lastAdded.name)}</strong><br>الكود: <code>${esc(lastAdded.code)}</code> — الرابط: <code>${esc(examLinkFor(lastAdded))}</code>
+  <p class="muted small">كل المديرين يضيفون متدربًا جديدًا ويولّدون كوده ورابطه وينسخون الرابط ورسالة الواتساب. تفعيل اختبار متدرب والموافقة على إعادة الاختبار حصريًا للمدير الرئيسي (إسلام) — زرا «تفعيل» و«إنشاء اختبار جديد» يظهران له فقط، ومتدرب يضيفه مدير غير رئيسي يبقى غير مفعّل حتى يفعّله المدير الرئيسي.</p>
+  ${lastAdded ? `<div class="alert alert-ok"><strong>تمت الإضافة: ${esc(lastAdded.name)}</strong><br>الكود: <code>${esc(lastAdded.code)}</code> — الرابط: <code>${esc(examLinkFor(lastAdded))}</code>${lastAdded.examActive ? '' : '<br><span class="badge badge-gold">بانتظار تفعيل المدير الرئيسي — الرابط غير مفعّل بعد</span>'}
     <div class="row" style="margin-top:10px">
       <button class="btn btn-navy btn-sm" id="laCopyCode">نسخ الكود</button>
       <button class="btn btn-navy btn-sm" id="laCopyWa">نسخ رسالة واتساب</button>
@@ -1112,30 +1265,34 @@ function renderAdminTrainees(body) {
     <td>
       <button class="btn btn-navy btn-sm" data-record="${esc(t.id)}">السجل</button>
       <button class="btn btn-ghost btn-sm" data-wa="${esc(t.id)}">نسخ رسالة واتساب</button>
-      <button class="btn btn-ghost btn-sm" data-toggle="${esc(t.id)}">${t.examActive ? 'إلغاء التفعيل' : 'تفعيل'}</button>
-      <button class="btn btn-ghost btn-sm" data-retake="${esc(t.id)}">إنشاء اختبار جديد</button>
+      ${isPrimaryAdmin() ? `<button class="btn btn-ghost btn-sm" data-toggle="${esc(t.id)}">${t.examActive ? 'إلغاء التفعيل' : 'تفعيل'}</button>
+      <button class="btn btn-ghost btn-sm" data-retake="${esc(t.id)}">إنشاء اختبار جديد</button>` : ''}
       <button class="btn btn-danger btn-sm" data-del="${esc(t.id)}">حذف</button>
     </td></tr>`).join('')}
   </tbody></table>`;
   if (lastAdded) {
     $('#laCopyCode').onclick = () => copyText(lastAdded.code, 'تم نسخ الكود: ' + lastAdded.code);
-    $('#laCopyWa').onclick = () => copyText(traineeWhatsMessage(lastAdded), 'تم نسخ رسالة واتساب — الصقها في المحادثة.');
+    $('#laCopyWa').onclick = () => { if (!lastAdded.examActive) { alert('الرابط غير مفعّل بعد — فعّل الاختبار من لوحة المدير الرئيسي أولًا قبل إرسال رسالة الواتساب.'); return; } copyText(traineeWhatsMessage(lastAdded), 'تم نسخ رسالة واتساب — الصقها في المحادثة.'); };
     $('#laHide').onclick = () => { lastAddedId = null; renderAdmin(); };
   }
   $('#ntAdd').onclick = () => {
     const name = $('#ntName').value.trim(); if (!name) { alert('أدخل اسم المتدرب.'); return; }
-    const code = 'TA-' + Math.random().toString(36).slice(2, 6).toUpperCase() + '-' + new Date().getFullYear();
-    const t = { id: uid('tr'), name, role: $('#ntRole').value.trim() || 'مندوب مبيعات', code, whatsapp: $('#ntWhats').value.trim(), examActive: true, status: 'not-started', createdAt: todayStr() };
+    const code = traineeCodeFor(name);
+    if (!isValidTraineeCode(code)) { alert('تعذّر توليد كود صحيح (الاسم-سنة-شهر). تأكد من الاسم وحاول مجددًا.'); return; }
+    // Activation is primary-only: a trainee added by a non-primary admin starts
+    // inactive until the primary admin (Islam) activates the exam.
+    const t = { id: uid('tr'), name, role: $('#ntRole').value.trim() || 'مندوب مبيعات', code, whatsapp: $('#ntWhats').value.trim(), examActive: isPrimaryAdmin(), status: 'not-started', createdAt: todayStr() };
     DB.trainees.push(t); saveDB();
     lastAddedId = t.id;
     renderAdmin();
   };
   body.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copyText(b.getAttribute('data-copy'), 'تم نسخ الرابط.'));
   body.querySelectorAll('[data-copy-code]').forEach(b => b.onclick = () => { const t = DB.trainees.find(x => x.id === b.getAttribute('data-copy-code')); if (t) copyText(t.code, 'تم نسخ الكود: ' + t.code); });
-  body.querySelectorAll('[data-wa]').forEach(b => b.onclick = () => { const t = DB.trainees.find(x => x.id === b.getAttribute('data-wa')); if (t) copyText(traineeWhatsMessage(t), 'تم نسخ رسالة واتساب — الصقها في المحادثة.'); });
+  body.querySelectorAll('[data-wa]').forEach(b => b.onclick = () => { const t = DB.trainees.find(x => x.id === b.getAttribute('data-wa')); if (!t) return; if (!t.examActive) { alert('الرابط غير مفعّل بعد — فعّل الاختبار من لوحة المدير أولًا قبل إرسال رسالة الواتساب.'); return; } copyText(traineeWhatsMessage(t), 'تم نسخ رسالة واتساب — الصقها في المحادثة.'); });
   body.querySelectorAll('[data-record]').forEach(b => b.onclick = () => { adminTraineeId = b.getAttribute('data-record'); renderAdmin(); });
-  body.querySelectorAll('[data-toggle]').forEach(b => b.onclick = () => { const t = DB.trainees.find(x => x.id === b.getAttribute('data-toggle')); t.examActive = !t.examActive; saveDB(); renderAdmin(); });
+  body.querySelectorAll('[data-toggle]').forEach(b => b.onclick = () => { if (!isPrimaryAdmin()) { alert('تفعيل اختبار متدرب حصري للمدير الرئيسي (إسلام).'); return; } const t = DB.trainees.find(x => x.id === b.getAttribute('data-toggle')); t.examActive = !t.examActive; saveDB(); renderAdmin(); });
   body.querySelectorAll('[data-retake]').forEach(b => b.onclick = () => {
+    if (!isPrimaryAdmin()) { alert('الموافقة على إعادة الاختبار حصرية للمدير الرئيسي (إسلام).'); return; }
     const t = DB.trainees.find(x => x.id === b.getAttribute('data-retake'));
     t.retakeAllowed = true; t.status = 'not-started'; saveDB();
     // Next attempt number (seeded by attempt number, not by date alone).
@@ -1165,7 +1322,7 @@ function renderTraineeRecord(body, t) {
     <td><button class="btn btn-navy btn-sm" data-open-att="${esc(a.id)}">مراجعة</button></td></tr>`).join('')}
   </tbody></table>`}`;
   $('#backTrainees').onclick = () => { adminTraineeId = null; renderAdmin(); };
-  $('#recCopyWa').onclick = () => copyText(traineeWhatsMessage(t), 'تم نسخ رسالة واتساب — الصقها في المحادثة.');
+  $('#recCopyWa').onclick = () => { if (!t.examActive) { alert('الرابط غير مفعّل بعد — فعّل الاختبار من لوحة المدير أولًا قبل إرسال رسالة الواتساب.'); return; } copyText(traineeWhatsMessage(t), 'تم نسخ رسالة واتساب — الصقها في المحادثة.'); };
   body.querySelectorAll('[data-open-att]').forEach(b => b.onclick = () => { adminTab = 'attempts'; adminAttemptId = b.getAttribute('data-open-att'); adminTraineeId = null; renderAdmin(); });
 }
 function renderAdminAttempts(body) {
@@ -1204,7 +1361,7 @@ function renderAttemptDetail(body, att) {
   <div class="row no-print" style="margin:12px 0">
     <button class="btn btn-navy" id="approveBtn">اعتماد النتيجة</button>
     <button class="btn btn-ghost" id="retrainBtn">يحتاج إعادة تدريب</button>
-    <button class="btn btn-ghost" id="retakeBtn">السماح بإعادة الاختبار</button>
+    ${isPrimaryAdmin() ? '<button class="btn btn-ghost" id="retakeBtn">السماح بإعادة الاختبار</button>' : ''}
     <button class="btn btn-ghost" id="cancelBtn">إلغاء المحاولة</button>
     <button class="btn btn-gold" id="printBtn">تقرير PDF (طباعة)</button>
     <button class="btn btn-ghost" id="csvBtn">تصدير CSV</button>
@@ -1255,7 +1412,7 @@ function renderAttemptDetail(body, att) {
   $('#backList').onclick = () => { adminAttemptId = null; renderAdmin(); };
   $('#approveBtn').onclick = () => { att.status = 'approved'; att.approvedBy = 'admin'; const tr = DB.trainees.find(t => t.id === att.traineeId); if (tr) tr.status = 'approved'; saveDB(); alert('تم اعتماد النتيجة.'); renderAdmin(); };
   $('#retrainBtn').onclick = () => { att.status = 'needs-retraining'; saveDB(); alert('تم تصنيف المحاولة: يحتاج إعادة تدريب.'); renderAdmin(); };
-  $('#retakeBtn').onclick = () => { const tr = DB.trainees.find(t => t.id === att.traineeId); if (tr) { tr.retakeAllowed = true; tr.status = 'not-started'; } saveDB(); const nextNo = DB.attempts.filter(a => a.traineeCode === att.traineeCode).length + 1; alert('تم السماح بإعادة الاختبار — يدخل المتدرب بكوده نفسه بنموذج مختلف (المحاولة رقم ' + nextNo + ' — البذرة برقم المحاولة).'); renderAdmin(); };
+  if ($('#retakeBtn')) $('#retakeBtn').onclick = () => { if (!isPrimaryAdmin()) { alert('الموافقة على إعادة الاختبار حصرية للمدير الرئيسي (إسلام).'); return; } const tr = DB.trainees.find(t => t.id === att.traineeId); if (tr) { tr.retakeAllowed = true; tr.status = 'not-started'; } saveDB(); const nextNo = DB.attempts.filter(a => a.traineeCode === att.traineeCode).length + 1; alert('تم السماح بإعادة الاختبار — يدخل المتدرب بكوده نفسه بنموذج مختلف (المحاولة رقم ' + nextNo + ' — البذرة برقم المحاولة).'); renderAdmin(); };
   $('#cancelBtn').onclick = () => confirmDlg('إلغاء المحاولة؟', 'سيتم وضع علامة «ملغى» على هذه المحاولة.', () => { att.status = 'cancelled'; saveDB(); renderAdmin(); });
   $('#printBtn').onclick = () => printReport(att);
   $('#csvBtn').onclick = () => exportAttemptCsv(att);
@@ -1281,23 +1438,98 @@ function modelAnswer(q) {
   return (texts.join(' | ') || '—') + (q.explanation ? ' — ' + q.explanation : '');
 }
 function renderAdminSettings(body) {
+  const me = currentAdmin();
+  const primary = isPrimaryAdmin();
   body.innerHTML = `
-  <h3>تغيير رمز المدير</h3>
+  <h3>تغيير رقمي السري</h3>
+  <p class="muted">كل مدير يغيّر رقمه السري الخاص به فقط — لا يستطيع أي مدير تغيير الرقم السري لمدير آخر، عدا المدير الرئيسي (إسلام) الذي يغيّر أرقام المديرين الآخرين من قائمة المديرين أدناه.</p>
   <div class="grid grid-2">
-    <div class="field"><label>الرمز الجديد</label><input id="newAdminCode" placeholder="رمز جديد"></div>
-    <div class="field"><label>&nbsp;</label><button class="btn btn-navy" id="changeAdmin">حفظ الرمز الجديد</button></div>
+    <div class="field"><label>الرقم السري الحالي</label><input id="curPass" type="password" autocomplete="current-password"></div>
+    <div class="field"><label>الرقم السري الجديد (6 أحرف/أرقام على الأقل)</label><input id="newPass" type="password" autocomplete="new-password"></div>
+    <div class="field"><label>تأكيد الرقم السري الجديد</label><input id="newPass2" type="password" autocomplete="new-password"></div>
+    <div class="field"><label>&nbsp;</label><button class="btn btn-navy" id="changeOwnPass">حفظ رقمي السري الجديد</button></div>
   </div>
   <div id="setMsg"></div>
+  <h3>المديرون</h3>
+  <p class="muted">المدير الرئيسي (المالك: إسلام) هو أول حساب مدير أُنشئ على هذا المتصفح، وهو وحده الذي يضيف المديرين ويعدّلهم ويحذفهم ويغيّر أرقامهم السرية. أزرار الإضافة والتعديل والحذف تظهر للمدير الرئيسي فقط وتُخفى تمامًا عن باقي المديرين. لا يُسمح بحذف حساب المدير الرئيسي، ولا بحذف آخر مدير متبقٍ.</p>
+  <div class="table-wrap"><table><thead><tr><th>الاسم</th><th>تاريخ الإضافة</th><th>الدور</th>${primary ? '<th>إجراءات</th>' : ''}</tr></thead>
+  <tbody>${DB.admins.map(a => `<tr>
+    <td>${esc(a.name)}</td><td>${esc(a.createdAt)}</td><td>${a.primary ? 'مدير رئيسي (المالك)' : 'مدير'}</td>
+    ${primary ? `<td>${a.primary || DB.admins.length === 1 ? '' : `<button class="btn btn-ghost btn-sm" data-rename="${esc(a.id)}">تعديل الاسم</button> <button class="btn btn-ghost btn-sm" data-resetpass="${esc(a.id)}">تغيير الرقم السري</button> <button class="btn btn-danger btn-sm" data-deladmin="${esc(a.id)}">حذف</button>`}</td>` : ''}
+  </tr>`).join('')}</tbody></table></div>
+  <div id="adminActionArea"></div>
+  ${primary ? `
+  <h3>إضافة مدير جديد</h3>
+  <div class="grid grid-2">
+    <div class="field"><label>اسم المدير الجديد</label><input id="newAdminName" autocomplete="off" placeholder="اسم المدير"></div>
+    <div class="field"><label>الرقم السري (6 أحرف/أرقام على الأقل)</label><input id="newAdminPass" type="password" autocomplete="new-password" placeholder="رقم سري جديد"></div>
+    <div class="field"><label>تأكيد الرقم السري</label><input id="newAdminPass2" type="password" autocomplete="new-password" placeholder="أعد كتابة الرقم السري"></div>
+    <div class="field"><label>&nbsp;</label><button class="btn btn-navy" id="addAdminBtn">إضافة المدير</button></div>
+  </div>
+  <div id="addAdminMsg"></div>` : ''}
   <h3>عن الحفظ</h3>
-  <p class="muted">كل البيانات محفوظة محليًا في هذا المتصفح (localStorage — مفتاح ta-assessment-v1) مع تصدير/استيراد JSON كامل من لوحة المدير. هذا قيد مؤقت موثق: الخطوة التالية قاعدة بيانات دائمة تتطلب اعتمادًا. لا تُرسل أي بيانات خارج المتصفح، ولا كاميرا ولا ميكروفون.</p>
+  <p class="muted">كل البيانات محفوظة محليًا في هذا المتصفح (localStorage — مفتاح ta-assessment-v1) مع تصدير/استيراد JSON كامل من لوحة المدير. حسابات المديرين محلية على متصفح هذا الجهاز فقط — مدير مضاف على جهاز لا يظهر على جهاز آخر. حسابات مديرين حقيقية متزامنة بين الأجهزة تتطلب قاعدة بيانات خادم كخطوة تالية باعتماد المدير. لا تُرسل أي بيانات خارج المتصفح، ولا كاميرا ولا ميكروفون.</p>
   <p class="muted">بنك الأسئلة الحالي: ${esc(BANK_SOURCE)} — يُحمَّل ملف questions.json أولًا ثم الاحتياطي sample-questions.json عند غيابه.</p>
   <button class="btn btn-danger" id="wipeBtn">مسح كل البيانات المحلية (إعادة تعيين)</button>`;
-  $('#changeAdmin').onclick = () => {
-    const v = $('#newAdminCode').value.trim();
-    if (v.length < 6) { $('#setMsg').innerHTML = '<div class="alert alert-danger">الرمز الجديد يجب أن يكون 6 أحرف على الأقل.</div>'; return; }
-    DB.adminCode = v; saveDB();
-    $('#setMsg').innerHTML = '<div class="alert alert-ok">تم تغيير رمز المدير وحفظه محليًا.</div>';
+  $('#changeOwnPass').onclick = () => {
+    const meNow = currentAdmin();
+    if (!meNow) return;
+    const cur = $('#curPass').value, np = $('#newPass').value, np2 = $('#newPass2').value;
+    if (adminHash(cur) !== meNow.hash) { $('#setMsg').innerHTML = '<div class="alert alert-danger">الرقم السري الحالي غير صحيح.</div>'; return; }
+    if (np.length < 6) { $('#setMsg').innerHTML = '<div class="alert alert-danger">الرقم السري الجديد يجب أن يكون 6 أحرف/أرقام على الأقل.</div>'; return; }
+    if (np !== np2) { $('#setMsg').innerHTML = '<div class="alert alert-danger">تأكيد الرقم السري غير مطابق.</div>'; return; }
+    meNow.hash = adminHash(np); saveDB();
+    $('#setMsg').innerHTML = '<div class="alert alert-ok">تم تغيير رقمك السري وحفظه كبصمة تجزئة محليًا.</div>';
+    $('#curPass').value = ''; $('#newPass').value = ''; $('#newPass2').value = '';
   };
+  if (primary) {
+    $('#addAdminBtn').onclick = () => {
+      const name = $('#newAdminName').value.trim();
+      const p1 = $('#newAdminPass').value, p2 = $('#newAdminPass2').value;
+      if (!name) { $('#addAdminMsg').innerHTML = '<div class="alert alert-danger">أدخل اسم المدير الجديد.</div>'; return; }
+      if (p1.length < 6) { $('#addAdminMsg').innerHTML = '<div class="alert alert-danger">الرقم السري يجب أن يكون 6 أحرف/أرقام على الأقل.</div>'; return; }
+      if (p1 !== p2) { $('#addAdminMsg').innerHTML = '<div class="alert alert-danger">تأكيد الرقم السري غير مطابق.</div>'; return; }
+      DB.admins.push({ id: uid('adm'), name, hash: adminHash(p1), createdAt: todayStr(), primary: false });
+      saveDB(); renderAdmin();
+    };
+    body.querySelectorAll('[data-rename]').forEach(b => b.onclick = () => {
+      const a = DB.admins.find(x => x.id === b.dataset.rename);
+      if (!a || !isPrimaryAdmin()) return;
+      $('#adminActionArea').innerHTML = `<div class="card" style="margin-top:12px"><h4>تعديل اسم المدير: ${esc(a.name)}</h4>
+        <div class="field"><label>الاسم الجديد</label><input id="renameInput" value="${esc(a.name)}" autocomplete="off"></div>
+        <button class="btn btn-navy" id="renameSave">حفظ الاسم</button> <button class="btn btn-ghost" id="renameCancel">إلغاء</button></div>`;
+      $('#renameCancel').onclick = () => renderAdmin();
+      $('#renameSave').onclick = () => {
+        const v = $('#renameInput').value.trim();
+        if (!v) { alert('أدخل اسمًا غير فارغ.'); return; }
+        a.name = v; saveDB(); renderAdmin();
+      };
+    });
+    body.querySelectorAll('[data-resetpass]').forEach(b => b.onclick = () => {
+      const a = DB.admins.find(x => x.id === b.dataset.resetpass);
+      if (!a || !isPrimaryAdmin()) return;
+      $('#adminActionArea').innerHTML = `<div class="card" style="margin-top:12px"><h4>تغيير الرقم السري للمدير: ${esc(a.name)}</h4>
+        <div class="field"><label>الرقم السري الجديد (6 أحرف/أرقام على الأقل)</label><input id="resetPass1" type="password" autocomplete="new-password"></div>
+        <div class="field"><label>تأكيد الرقم السري الجديد</label><input id="resetPass2" type="password" autocomplete="new-password"></div>
+        <button class="btn btn-navy" id="resetSave">حفظ الرقم السري الجديد</button> <button class="btn btn-ghost" id="resetCancel">إلغاء</button></div>`;
+      $('#resetCancel').onclick = () => renderAdmin();
+      $('#resetSave').onclick = () => {
+        const p1 = $('#resetPass1').value, p2 = $('#resetPass2').value;
+        if (p1.length < 6) { alert('الرقم السري يجب أن يكون 6 أحرف/أرقام على الأقل.'); return; }
+        if (p1 !== p2) { alert('تأكيد الرقم السري غير مطابق.'); return; }
+        a.hash = adminHash(p1); saveDB(); renderAdmin();
+      };
+    });
+    body.querySelectorAll('[data-deladmin]').forEach(b => b.onclick = () => {
+      const a = DB.admins.find(x => x.id === b.dataset.deladmin);
+      if (!a || !isPrimaryAdmin()) return;
+      if (a.primary) { alert('لا يُسمح بحذف حساب المدير الرئيسي.'); return; }
+      if (DB.admins.length <= 1) { alert('لا يُسمح بحذف آخر مدير متبقٍ.'); return; }
+      confirmDlg('حذف المدير؟', 'سيُحذف حساب المدير «' + a.name + '» نهائيًا من هذا المتصفح ولن يستطيع الدخول بعدها.', () => {
+        DB.admins = DB.admins.filter(x => x.id !== a.id); saveDB(); renderAdmin();
+      });
+    });
+  }
   $('#wipeBtn').onclick = () => confirmDlg('مسح كل البيانات؟', 'سيتم حذف كل المتدربين والمحاولات المحلية نهائيًا. صدّر نسخة احتياطية أولًا إن احتجتها.', () => { localStorage.removeItem(LS_KEY); DB = defaultDB(); saveDB(); location.hash = '#/'; location.reload(); });
 }
 function exportAttemptCsv(att) {
