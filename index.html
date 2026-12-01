@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TA Intelligent Sales Assessment — منصة التقييم الذكي لمندوبي المبيعات</title>
+<meta name="description" content="منصة التقييم الذكي لمندوبي المبيعات — شركة طيف الألماس التجارية">
+<link rel="icon" href="assets/ta-icon.webp" type="image/webp">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img class="brand-logo" src="assets/ta-logo-transparent.png" alt="شعار طيف الألماس التجارية TA"
+         onerror="this.style.display='none';document.getElementById('brandFallback').style.display='inline-flex'">
+    <span id="brandFallback" class="brand-fallback" style="display:none">TA</span>
+    <div class="brand-text">
+      <strong>طيف الألماس التجارية</strong>
+      <span>TA Intelligent Sales Assessment</span>
+    </div>
+  </div>
+  <nav class="topnav">
+    <a href="#/" id="navHome">الرئيسية</a>
+    <a href="#/admin" id="navAdmin">لوحة المدير</a>
+  </nav>
+</header>
+
+<main id="app" class="container" aria-live="polite"></main>
+
+<div id="imgModal" class="modal" hidden>
+  <div class="modal-box">
+    <button class="modal-close" id="imgModalClose" aria-label="إغلاق">✕</button>
+    <img id="imgModalImg" src="" alt="تكبير الصورة">
+    <p id="imgModalCap"></p>
+  </div>
+</div>
+
+<div id="confirmModal" class="modal" hidden>
+  <div class="modal-box modal-sm">
+    <h3 id="confirmTitle">تأكيد</h3>
+    <p id="confirmText"></p>
+    <div class="row">
+      <button class="btn btn-gold" id="confirmYes">تأكيد</button>
+      <button class="btn btn-ghost" id="confirmNo">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <p>شركة طيف الألماس التجارية — منصة التقييم الذكي لمندوبي المبيعات</p>
+  <p class="muted small">لا يتم إرسال أي بيانات خارج المتصفح. الحفظ محلي على هذا الجهاز فقط (قيد مؤقت موثق في README).</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
