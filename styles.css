@@ -224,12 +224,18 @@ select{min-height:44px}
   .container{padding:16px 10px 50px}
   .card{padding:18px 14px}
   /* Exam on mobile: compact bar, no static header overlap, numbers
-     collapsed by default (toggle), bank label hidden, smaller type. */
-  .exam-top{top:0;padding:8px 10px;margin-bottom:10px}
+     collapsed by default (toggle), bank label hidden, smaller type.
+     The sticky exam bar itself must stay slim: on a phone it shows only
+     the logo + timer + progress, everything else is hidden or one tap away. */
+  .exam-top{top:0;padding:6px 10px;margin-bottom:10px}
   .exam-top .row{flex-wrap:wrap;gap:6px}
-  .exam-logo{height:32px}
+  .exam-logo{height:28px}
+  .exam-brand-text{display:none}
+  .exam-trainee{display:none}
+  .exam-top .progress{margin:6px 0}
   .timer{font-size:1.15rem}
   .bank-src{display:none}
+  .alert{padding:8px 12px;font-size:.85rem;margin:8px 0}
   .qnav button{width:34px;height:34px;min-width:34px;min-height:34px}
   .img-choice img{height:150px}
   .q-title{font-size:1.05rem}

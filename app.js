@@ -684,9 +684,9 @@ function renderExam() {
     <div class="row between" style="align-items:center">
       <div style="display:flex;align-items:center;gap:10px">
         <img class="exam-logo" src="assets/ta-logo.png" alt="شعار طيف الألماس التجارية TA" style="width:auto;display:block" onerror="this.style.display='none'">
-        <div><strong>طيف الألماس التجارية</strong><br><span class="muted small">TA Intelligent Sales Assessment</span></div>
+        <div class="exam-brand-text"><strong>طيف الألماس التجارية</strong><br><span class="muted small">TA Intelligent Sales Assessment</span></div>
       </div>
-      <div><strong>${esc(att.traineeName)}</strong> <span class="muted">— ${esc(att.traineeCode)}</span></div>
+      <div class="exam-trainee"><strong>${esc(att.traineeName)}</strong> <span class="muted">— ${esc(att.traineeCode)}</span></div>
       <div class="timer" id="timerEl">${fmtTime(remainingSeconds(att))}</div>
       <span id="saveState" class="muted small">تم الحفظ ✓</span>
     </div>
@@ -745,6 +745,9 @@ function renderExam() {
     }
     if (rem <= 0) { clearInterval(timerInt); alert('انتهى وقت الاختبار (30 دقيقة). سيتم تسليم إجاباتك تلقائيًا.'); submitAttempt(att, true); }
   }, 1000);
+  // Every (re)render opens at the top of the page: pressing "next" must show
+  // the next question at the top, never leave the trainee at the bottom.
+  window.scrollTo(0, 0);
 }
 function scenarioHtml(q) {
   if (!q.scenario) return '';
