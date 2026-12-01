@@ -74,6 +74,15 @@ label{font-weight:600;display:block;margin-bottom:4px}
 
 /* exam */
 .exam-top{position:sticky;top:66px;z-index:40;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:14px;box-shadow:var(--shadow)}
+/* During the exam the static site header is hidden: the exam bar itself
+   carries the logo, so nothing overlaps and the question starts at once. */
+body.in-exam .topbar{display:none}
+body.in-exam .exam-top{top:0}
+.exam-logo{height:40px}
+.qnav-toggle{margin:8px 0 0;font-size:.9rem;padding:6px 12px}
+.qnav.collapsed{display:none}
+.bank-src{margin-top:2px}
+.q-title{font-size:1.25rem;line-height:1.6}
 .timer{font-size:1.35rem;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
 .timer.low{color:var(--red)}
 .progress{height:10px;background:#e8ebef;border-radius:6px;overflow:hidden;margin:8px 0}
@@ -214,7 +223,16 @@ select{min-height:44px}
   .hero h1{font-size:1.3rem}
   .container{padding:16px 10px 50px}
   .card{padding:18px 14px}
-  .exam-top{top:60px}
+  /* Exam on mobile: compact bar, no static header overlap, numbers
+     collapsed by default (toggle), bank label hidden, smaller type. */
+  .exam-top{top:0;padding:8px 10px;margin-bottom:10px}
+  .exam-top .row{flex-wrap:wrap;gap:6px}
+  .exam-logo{height:32px}
+  .timer{font-size:1.15rem}
+  .bank-src{display:none}
+  .qnav button{width:34px;height:34px;min-width:34px;min-height:34px}
+  .img-choice img{height:150px}
+  .q-title{font-size:1.05rem}
   .bar-row{grid-template-columns:110px 1fr 48px}
   .scenario dl{grid-template-columns:110px 1fr}
   .kv{grid-template-columns:1fr}

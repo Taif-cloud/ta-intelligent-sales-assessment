@@ -522,6 +522,7 @@ function preloadNextImages(att) {
 
 /* ---------- session / router ---------- */
 let currentAttempt = null, currentIdx = 0, timerInt = null, saveTimer = null;
+let qnavOpen = null; // question-number navigator: null = auto (open on desktop, collapsed on mobile)
 function activeAttemptFor(code) {
   return DB.attempts.find(a => a.traineeCode === code && a.status === 'in-progress');
 }
@@ -540,6 +541,10 @@ function saveAttemptSoon() {
 function route() {
   clearInterval(timerInt); timerInt = null; clearChatTyping();
   const h = location.hash || '#/';
+  // During the exam the static site header is hidden (the exam bar itself
+  // carries the logo), so nothing overlaps on mobile and the question is
+  // visible at once.
+  document.body.classList.toggle('in-exam', h.startsWith('#/exam'));
   $$('.topnav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === h.split('?')[0] || (h === '#/' && a.getAttribute('href') === '#/')));
   if (h.startsWith('#/admin')) return renderAdmin();
   if (h.startsWith('#/exam')) return renderExam();
@@ -678,7 +683,7 @@ function renderExam() {
   <div class="exam-top">
     <div class="row between" style="align-items:center">
       <div style="display:flex;align-items:center;gap:10px">
-        <img src="assets/ta-logo.png" alt="شعار طيف الألماس التجارية TA" style="height:40px;width:auto;display:block" onerror="this.style.display='none'">
+        <img class="exam-logo" src="assets/ta-logo.png" alt="شعار طيف الألماس التجارية TA" style="width:auto;display:block" onerror="this.style.display='none'">
         <div><strong>طيف الألماس التجارية</strong><br><span class="muted small">TA Intelligent Sales Assessment</span></div>
       </div>
       <div><strong>${esc(att.traineeName)}</strong> <span class="muted">— ${esc(att.traineeCode)}</span></div>
@@ -686,7 +691,8 @@ function renderExam() {
       <span id="saveState" class="muted small">تم الحفظ ✓</span>
     </div>
     <div class="progress"><div style="width:${Math.round(answeredCount / TOTAL_Q * 100)}%"></div></div>
-    <div class="muted small">أجبت على ${answeredCount} من ${TOTAL_Q} أسئلة — بنك الأسئلة: ${esc(BANK_SOURCE)}</div>
+    <div class="muted small bank-src">أجبت على ${answeredCount} من ${TOTAL_Q} أسئلة — بنك الأسئلة: ${esc(BANK_SOURCE)}</div>
+    <button type="button" class="btn btn-ghost qnav-toggle" id="qnavToggle" aria-expanded="true">أرقام الأسئلة ▾</button>
     <div class="qnav" id="qnav"></div>
   </div>
   <div class="alert alert-info small">يُسجَّل مغادرة هذه الصفحة والعودة إليها وانقطاع الاتصال، وتظهر هذه الأحداث للمدير في سجل المحاولة. لا يُسمح بتعديل الإجابات بعد التسليم.</div>
@@ -706,6 +712,14 @@ function renderExam() {
     b.onclick = () => { navDir = i > currentIdx ? 1 : (i < currentIdx ? -1 : 0); currentIdx = i; renderExam(); };
     nav.appendChild(b);
   });
+  // Question-number navigator: collapsible. Default open on desktop,
+  // collapsed on mobile so the numbers never cover the question.
+  if (qnavOpen === null) qnavOpen = window.innerWidth > 760;
+  const qnavBtn = $('#qnavToggle');
+  nav.classList.toggle('collapsed', !qnavOpen);
+  qnavBtn.setAttribute('aria-expanded', String(qnavOpen));
+  qnavBtn.textContent = 'أرقام الأسئلة — أجبت على ' + answeredCount + ' من ' + TOTAL_Q + (qnavOpen ? ' ▴' : ' ▾');
+  qnavBtn.onclick = () => { qnavOpen = !qnavOpen; renderExam(); window.scrollTo(0, 0); };
   renderQuestion(att, att.questions[currentIdx], currentIdx, true);
   preloadNextImages(att);
   $('#prevBtn').onclick = () => { if (currentIdx > 0) { navDir = -1; currentIdx--; renderExam(); } };
@@ -779,7 +793,7 @@ function renderQuestion(att, q, idx, animate) {
       <span class="badge badge-gold">${esc(q.sectionAr)} — ${q.points} درجات</span>
       ${flagged ? '<span class="badge badge-gold">محدد للمراجعة ★</span>' : ''}
     </div>
-    <h2 style="margin-top:12px">${esc(q.prompt)}</h2>
+    <h2 class="q-title" style="margin-top:12px">${esc(q.prompt)}</h2>
     ${scenarioHtml(q)}
     <div id="qbody"></div>
   </section>`;
